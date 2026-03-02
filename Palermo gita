@@ -1,0 +1,3246 @@
+
+
+
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Palermo a piedi (3 giorni) — Itinerario interattivo | Hotel Joli</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500,650,800&family=Manrope:wght@300,400,500,600,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbf7f1;
+      --paper: rgba(255,255,255,.72);
+      --paper2: rgba(255,255,255,.56);
+      --ink: #171512;
+      --muted: rgba(23,21,18,.66);
+      --soft: rgba(23,21,18,.10);
+      --soft2: rgba(23,21,18,.06);
+      --accent: #b8572a;      /* terracotta */
+      --accent2:#1e6f6a;      /* teal */
+      --gold:#c9a227;
+      --danger:#b32e2e;
+      --ok:#1f7a4f;
+
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+
+      --shadow: 0 18px 50px rgba(23,21,18,.10);
+      --shadow2: 0 10px 28px rgba(23,21,18,.10);
+      --stroke: 1px solid rgba(23,21,18,.10);
+
+      --max: 1180px;
+
+      --h1: clamp(2.0rem, 4.2vw, 4.0rem);
+      --h2: clamp(1.4rem, 2.4vw, 2.2rem);
+      --h3: clamp(1.05rem, 1.6vw, 1.35rem);
+      --p: clamp(.98rem, 1.2vw, 1.06rem);
+
+      --step-minutes: 10; /* used for gentle pacing estimates */
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(200,162,39,.18), transparent 55%),
+        radial-gradient(900px 540px at 95% 10%, rgba(30,111,106,.16), transparent 52%),
+        radial-gradient(900px 600px at 50% 105%, rgba(184,87,42,.16), transparent 56%),
+        linear-gradient(180deg, #fffaf2, var(--bg));
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; }
+    button, input, select{ font:inherit; }
+    :focus-visible{ outline: 3px solid rgba(30,111,106,.35); outline-offset: 3px; border-radius: 10px; }
+
+    /* Decorative “Sicily” texture */
+    .noise{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.08;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+    }
+
+    /* Layout */
+    .wrap{ max-width: var(--max); margin:0 auto; padding: 20px; }
+    header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(251,247,241,.82), rgba(251,247,241,.58));
+      border-bottom: 1px solid rgba(23,21,18,.08);
+    }
+
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 14px;
+      padding: 12px 0;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap: 12px;
+      min-width: 240px;
+    }
+    .mark{
+      width: 42px; height: 42px; border-radius: 14px;
+      background:
+        radial-gradient(14px 14px at 30% 35%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(18px 18px at 75% 20%, rgba(255,255,255,.65), transparent 62%),
+        linear-gradient(135deg, rgba(184,87,42,.95), rgba(201,162,39,.78), rgba(30,111,106,.92));
+      box-shadow: 0 14px 30px rgba(23,21,18,.12);
+      border: 1px solid rgba(255,255,255,.55);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:-20%;
+      background:
+        conic-gradient(from 180deg, rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0));
+      transform: rotate(22deg);
+      opacity:.28;
+    }
+    .brand h1{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 1.05rem;
+      letter-spacing:.2px;
+      line-height:1.05;
+    }
+    .brand p{
+      margin:.12rem 0 0;
+      font-size:.88rem;
+      color: var(--muted);
+    }
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+      align-items:center;
+    }
+
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(23,21,18,.10);
+      box-shadow: 0 10px 24px rgba(23,21,18,.08);
+    }
+    .pill label{
+      font-size:.86rem;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .pill select, .pill input[type="range"]{
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 0;
+      outline:none;
+    }
+    .pill select{
+      cursor:pointer;
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+    .pill .value{
+      font-variant-numeric: tabular-nums;
+      font-size:.9rem;
+      font-weight:650;
+      color: rgba(23,21,18,.78);
+      min-width: 54px;
+      text-align:right;
+    }
+
+    .btn{
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.62);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(23,21,18,.08);
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(23,21,18,.12); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(30,111,106,.92), rgba(184,87,42,.92));
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 18px 40px rgba(30,111,106,.18);
+    }
+    .btn.primary:hover{ box-shadow: 0 22px 54px rgba(30,111,106,.22); }
+
+    .icon{
+      width: 18px; height:18px; display:inline-block;
+    }
+    .icon svg{ width:100%; height:100%; }
+
+    /* Hero */
+    .hero{
+      padding: 28px 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      border-radius: var(--radius-xl);
+      border: var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.45));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card.main{
+      padding: 22px 22px 18px;
+      min-height: 280px;
+    }
+
+    .headline{
+      margin: 0;
+      font-family: Fraunces, serif;
+      font-size: var(--h1);
+      line-height: 1.02;
+      letter-spacing: -0.6px;
+    }
+    .subhead{
+      margin: 12px 0 0;
+      font-size: var(--p);
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .badges{
+      margin-top: 16px;
+      display:flex; flex-wrap:wrap; gap:10px;
+    }
+    .badge{
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(23,21,18,.10);
+      display:flex; align-items:center; gap:10px;
+      color: rgba(23,21,18,.86);
+    }
+    .badge strong{ font-weight:800; }
+    .badge .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 6px rgba(30,111,106,.12);
+    }
+    .badge.warn .dot{ background: var(--gold); box-shadow: 0 0 0 6px rgba(201,162,39,.14); }
+    .badge.food .dot{ background: var(--accent); box-shadow: 0 0 0 6px rgba(184,87,42,.14); }
+
+    .hero-card.side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      position:relative;
+    }
+
+    .mini-title{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 1.15rem;
+      letter-spacing: .2px;
+    }
+    .small{
+      margin:0;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height:1.45;
+    }
+
+    .maplike{
+      margin-top:auto;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      background:
+        radial-gradient(140px 110px at 25% 30%, rgba(184,87,42,.22), transparent 62%),
+        radial-gradient(140px 110px at 75% 40%, rgba(30,111,106,.20), transparent 64%),
+        linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.42));
+      height: 170px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .maplike svg{ position:absolute; inset:0; width:100%; height:100%; }
+    .pin{
+      position:absolute;
+      width: 10px; height:10px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 8px rgba(30,111,106,.14);
+      transform: translate(-50%,-50%);
+    }
+    .pin.start{ left:18%; top:58%; background: var(--accent); box-shadow: 0 0 0 8px rgba(184,87,42,.14); }
+    .pin.mid{ left:56%; top:42%; }
+    .pin.end{ left:78%; top:68%; background: var(--gold); box-shadow: 0 0 0 8px rgba(201,162,39,.14); }
+
+    /* Main */
+    main{ padding: 10px 0 40px; }
+    .content{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items:start;
+    }
+
+    .panel{
+      border-radius: var(--radius-xl);
+      border: var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .panel .panel-head{
+      padding: 16px 18px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      border-bottom: 1px solid rgba(23,21,18,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.44));
+    }
+    .panel .panel-head h2{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: var(--h2);
+      letter-spacing:-.3px;
+      line-height:1.1;
+    }
+    .panel .panel-head p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+      max-width: 72ch;
+    }
+    .panel .panel-body{ padding: 16px 18px 18px; }
+
+    /* Tabs days */
+    .day-tabs{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .tab{
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.58);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      display:flex; align-items:center; gap:10px;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+      user-select:none;
+    }
+    .tab:hover{ transform: translateY(-1px); }
+    .tab[aria-selected="true"]{
+      background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.50));
+      border-color: rgba(30,111,106,.40);
+      box-shadow: 0 10px 26px rgba(30,111,106,.12);
+    }
+    .tab .n{
+      width: 26px; height:26px; border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(30,111,106,.12);
+      color: rgba(30,111,106,.95);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab[aria-selected="true"] .n{
+      background: rgba(30,111,106,.16);
+    }
+    .tab .label{ font-weight: 750; }
+    .tab .meta{
+      color: var(--muted);
+      font-size:.9rem;
+    }
+
+    /* Route list (not cards) */
+    .route{
+      margin-top: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      overflow:hidden;
+      background: rgba(255,255,255,.45);
+    }
+    .stop{
+      display:grid;
+      grid-template-columns: 58px 1fr;
+      gap: 14px;
+      padding: 14px 14px;
+      border-top: 1px solid rgba(23,21,18,.08);
+      align-items:start;
+      position:relative;
+    }
+    .stop:first-child{ border-top:none; }
+    .rail{
+      position:relative;
+      padding-top: 2px;
+    }
+    .rail:before{
+      content:"";
+      position:absolute;
+      left: 26px;
+      top: 34px;
+      bottom: -16px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(30,111,106,.0), rgba(30,111,106,.35), rgba(30,111,106,.0));
+    }
+    .stop:last-child .rail:before{ display:none; }
+    .node{
+      width: 22px; height:22px;
+      border-radius: 10px;
+      border: 1px solid rgba(23,21,18,.14);
+      background: radial-gradient(10px 10px at 30% 35%, rgba(255,255,255,.9), rgba(255,255,255,.2)),
+                  linear-gradient(135deg, rgba(30,111,106,.30), rgba(184,87,42,.22));
+      display:grid; place-items:center;
+      font-size:.75rem;
+      font-weight:800;
+      color: rgba(23,21,18,.78);
+      margin-left: 15px;
+      box-shadow: 0 10px 20px rgba(23,21,18,.08);
+    }
+
+    .stop h3{
+      margin: 0;
+      font-family: Fraunces, serif;
+      font-size: var(--h3);
+      letter-spacing: -.2px;
+      line-height: 1.15;
+    }
+    .stop .meta{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height:1.5;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.60);
+      font-size: .9rem;
+      color: rgba(23,21,18,.82);
+      white-space:nowrap;
+    }
+    .chip .k{
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 5px rgba(30,111,106,.12);
+    }
+    .chip.food .k{ background: var(--accent); box-shadow: 0 0 0 5px rgba(184,87,42,.14); }
+    .chip.rest .k{ background: var(--gold); box-shadow: 0 0 0 5px rgba(201,162,39,.14); }
+    .chip.care .k{ background: rgba(23,21,18,.55); box-shadow: 0 0 0 5px rgba(23,21,18,.10); }
+
+    details.turns{
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.56);
+      overflow:hidden;
+    }
+    details.turns summary{
+      cursor:pointer;
+      padding: 10px 12px;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      font-weight: 750;
+    }
+    details.turns summary::-webkit-details-marker{ display:none; }
+    .turnlist{
+      padding: 0 12px 12px;
+      color: rgba(23,21,18,.80);
+      font-size: .95rem;
+      line-height:1.55;
+    }
+    .turnlist ol{
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .turnlist li{ margin: 6px 0; color: rgba(23,21,18,.78); }
+    .turnlist li strong{ color: rgba(23,21,18,.92); }
+
+    .actions{
+      margin-top: 10px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .mini-btn{
+      border-radius: 999px;
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.62);
+      padding: 9px 11px;
+      cursor:pointer;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      box-shadow: 0 10px 22px rgba(23,21,18,.08);
+    }
+    .mini-btn:hover{ transform: translateY(-1px); }
+    .mini-btn:active{ transform: translateY(0px) scale(.99); }
+    .mini-btn.good{ border-color: rgba(31,122,79,.25); }
+    .mini-btn.good .tag{ background: rgba(31,122,79,.12); color: rgba(31,122,79,.95); }
+    .mini-btn.warn{ border-color: rgba(201,162,39,.30); }
+    .mini-btn.warn .tag{ background: rgba(201,162,39,.14); color: rgba(140,110,12,.98); }
+    .tag{
+      font-size:.82rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(23,21,18,.05);
+      color: rgba(23,21,18,.78);
+    }
+
+    /* Right column: summary + checklist */
+    .sticky{
+      position:sticky;
+      top: 86px;
+    }
+    .summary{
+      padding: 16px 18px 18px;
+    }
+    .summary h2{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 1.55rem;
+      letter-spacing:-.3px;
+    }
+    .summary p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height:1.5;
+    }
+
+    .statbar{
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.56);
+      overflow:hidden;
+    }
+    .statrow{
+      display:flex; justify-content:space-between; gap:10px;
+      padding: 11px 12px;
+      border-top: 1px solid rgba(23,21,18,.08);
+      align-items:baseline;
+    }
+    .statrow:first-child{ border-top:none; }
+    .statrow .k{ color: var(--muted); font-size:.92rem; }
+    .statrow .v{ font-weight: 850; letter-spacing:.2px; font-variant-numeric: tabular-nums; }
+
+    .checklist{
+      margin-top: 14px;
+      padding: 14px 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.56);
+    }
+    .checklist h3{
+      margin:0 0 10px;
+      font-family: Fraunces, serif;
+      font-size: 1.1rem;
+      letter-spacing:-.2px;
+    }
+    .check{
+      display:flex; align-items:flex-start; gap:10px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      transition: background .16s ease;
+    }
+    .check:hover{ background: rgba(23,21,18,.04); }
+    .check input{ transform: translateY(3px); }
+    .check .t{ font-size:.96rem; color: rgba(23,21,18,.84); line-height:1.35; }
+    .check .t small{ display:block; margin-top:3px; color: var(--muted); font-size:.88rem; }
+
+    .note{
+      margin-top: 14px;
+      padding: 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(184,87,42,.22);
+      background: linear-gradient(180deg, rgba(184,87,42,.10), rgba(255,255,255,.52));
+      color: rgba(23,21,18,.82);
+      font-size: .95rem;
+      line-height:1.5;
+    }
+    .note strong{ color: rgba(23,21,18,.92); }
+
+    footer{
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    footer .foot{
+      border-top: 1px solid rgba(23,21,18,.10);
+      padding-top: 14px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:flex-start; justify-content:space-between;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: min(720px, calc(100% - 24px));
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 44px rgba(23,21,18,.14);
+      padding: 12px 12px;
+      display:none;
+      align-items:flex-start;
+      gap: 12px;
+    }
+    .toast.show{ display:flex; animation: pop .24s ease; }
+    @keyframes pop{
+      from{ opacity:0; transform: translateX(-50%) translateY(10px) scale(.99); }
+      to{ opacity:1; transform: translateX(-50%) translateY(0px) scale(1); }
+    }
+    .toast .bubble{
+      width: 34px; height:34px; border-radius: 14px;
+      background: rgba(30,111,106,.12);
+      display:grid; place-items:center;
+      border: 1px solid rgba(30,111,106,.20);
+      flex: 0 0 auto;
+    }
+    .toast .text{
+      flex:1;
+      color: rgba(23,21,18,.82);
+      font-size: .95rem;
+      line-height:1.35;
+    }
+    .toast .text strong{ color: rgba(23,21,18,.92); }
+    .toast .close{
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.60);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+    }
+
+    /* Reveal */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Print */
+    @media print{
+      header, .toast, .controls, .actions, .mini-btn, .pill, .tab{ display:none !important; }
+      body{ background:#fff; }
+      .panel, .hero-card{ box-shadow:none; background:#fff; }
+      .content{ grid-template-columns: 1fr; }
+      .sticky{ position:static; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .content{ grid-template-columns: 1fr; }
+      .sticky{ position:static; top:auto; }
+      .brand{ min-width:auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand" aria-label="Titolo applicazione">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1>Palermo a piedi — 3 giorni</h1>
+            <p>Partenza: <strong>Hotel Joli</strong> • Ritmo dolce per 60+ • Senza glutine & lattosio</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Controlli itinerario">
+          <div class="pill" title="Scegli il livello di ritmo. Influenza la stima tempi (non la distanza).">
+            <label for="pace">Ritmo</label>
+            <select id="pace" aria-label="Seleziona il ritmo di camminata">
+              <option value="gentile" selected>Gentile</option>
+              <option value="standard">Standard</option>
+              <option value="svelto">Svelto</option>
+            </select>
+          </div>
+
+          <div class="pill" title="Aumenta o riduci le pause consigliate (utile per 60+).">
+            <label for="breaks">Pause</label>
+            <input id="breaks" type="range" min="0" max="20" step="5" value="10" aria-label="Minuti extra di pause consigliate" />
+            <div class="value" id="breaksValue">+10 min</div>
+          </div>
+
+          <button class="btn" id="btnPrint" type="button" title="Stampa o salva in PDF">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 8V4h10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 17h10v3H7v-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 10h11A2.5 2.5 0 0 1 20 12.5V17h-3M7 17H4v-4.5A2.5 2.5 0 0 1 6.5 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Stampa
+          </button>
+
+          <button class="btn primary" id="btnStartNow" type="button" title="Apri il primo tratto del giorno selezionato">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M10 7l7 5-7 5V7Z" fill="currentColor"/><path d="M4.5 12a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            Inizia ora
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-card main reveal">
+          <h2 class="headline">Tre giorni “a passo palermitano”.</h2>
+          <p class="subhead">
+            Un itinerario <strong>camminabile</strong>, con <strong>indicazioni strada per strada</strong>, pause frequenti e suggerimenti pratici per
+            <strong>intolleranza a glutine e lattosio</strong>. Nessuna immagine esterna: tutto offline-friendly.
+          </p>
+
+          <div class="badges" role="list" aria-label="Punti chiave">
+            <div class="badge" role="listitem"><span class="dot" aria-hidden="true"></span><strong>Partenza:</strong> Hotel Joli</div>
+            <div class="badge warn" role="listitem"><span class="dot" aria-hidden="true"></span><strong>Ritmo:</strong> 60+ con pause</div>
+            <div class="badge food" role="listitem"><span class="dot" aria-hidden="true"></span><strong>Food:</strong> richiesta “senza glutine / senza lattosio”</div>
+          </div>
+
+          <div class="note" style="margin-top:16px;">
+            <strong>Nota importante:</strong> le distanze/tempi sono stime. Le “indicazioni precise” sono basate su strade e piazze note; per sicurezza,
+            usa anche la navigazione del telefono tramite i pulsanti <em>Apri in Mappe</em>.
+          </div>
+        </div>
+
+        <aside class="hero-card side reveal" aria-label="Panoramica rapida">
+          <h3 class="mini-title">Panoramica</h3>
+          <p class="small">
+            Seleziona un giorno e apri i tratti in Mappe. Spunta le tappe completate, aggiungi pause e genera un riepilogo stampabile.
+          </p>
+
+          <div class="maplike" aria-hidden="true">
+            <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="rgba(30,111,106,.55)"/>
+                  <stop offset="1" stop-color="rgba(184,87,42,.55)"/>
+                </linearGradient>
+              </defs>
+              <path d="M55,165 C120,120 180,210 245,165 C320,115 360,92 430,110 C500,130 530,195 560,188"
+                    fill="none" stroke="url(#r)" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+              <path d="M75,190 C145,150 190,200 260,185 C340,170 365,145 450,150 C520,155 540,205 565,215"
+                    fill="none" stroke="rgba(23,21,18,.18)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 8"/>
+              <circle cx="108" cy="152" r="7" fill="rgba(184,87,42,.85)"/>
+              <circle cx="345" cy="112" r="7" fill="rgba(30,111,106,.85)"/>
+              <circle cx="520" cy="190" r="7" fill="rgba(201,162,39,.9)"/>
+            </svg>
+            <div class="pin start" title="Hotel Joli"></div>
+            <div class="pin mid" title="Centro storico"></div>
+            <div class="pin end" title="Relax / panorama"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="content">
+        <section class="panel reveal" aria-label="Itinerario giorno per giorno">
+          <div class="panel-head">
+            <div>
+              <h2>Itinerario dettagliato</h2>
+              <p>
+                Ogni tappa include: distanza stimata, tempo (adattato al ritmo), e una sequenza di indicazioni a piedi.
+                Usa “Completa” per tenere traccia e “Apri in Mappe” per la navigazione.
+              </p>
+            </div>
+
+            <div class="day-tabs" role="tablist" aria-label="Seleziona il giorno">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="dayPanel" id="tab-day1" data-day="1" type="button">
+                <span class="n">1</span>
+                <span>
+                  <span class="label">Centro & mercati</span><br/>
+                  <span class="meta">classici + pause</span>
+                </span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="dayPanel" id="tab-day2" data-day="2" type="button">
+                <span class="n">2</span>
+                <span>
+                  <span class="label">Arabo-normanno</span><br/>
+                  <span class="meta">monumenti “UNESCO”</span>
+                </span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="dayPanel" id="tab-day3" data-day="3" type="button">
+                <span class="n">3</span>
+                <span>
+                  <span class="label">Mare & relax</span><br/>
+                  <span class="meta">passeggiata panoramica</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-body" id="dayPanel" role="tabpanel" aria-labelledby="tab-day1">
+            <!-- injected -->
+          </div>
+        </section>
+
+        <aside class="panel sticky reveal" aria-label="Riepilogo e strumenti">
+          <div class="summary">
+            <h2>Riepilogo del giorno</h2>
+            <p id="summaryText">
+              Seleziona un giorno per vedere la distanza totale, il tempo stimato e le tappe completate.
+            </p>
+
+            <div class="statbar" aria-label="Statistiche">
+              <div class="statrow">
+                <div class="k">Giorno</div>
+                <div class="v" id="statDay">1</div>
+              </div>
+              <div class="statrow">
+                <div class="k">Distanza stimata</div>
+                <div class="v" id="statKm">—</div>
+              </div>
+              <div class="statrow">
+                <div class="k">Tempo stimato (con pause)</div>
+                <div class="v" id="statTime">—</div>
+              </div>
+              <div class="statrow">
+                <div class="k">Tappe completate</div>
+                <div class="v" id="statDone">0/0</div>
+              </div>
+            </div>
+
+            <div class="checklist" aria-label="Checklist comfort 60+ e intolleranze">
+              <h3>Checklist “senza stress”</h3>
+
+              <label class="check">
+                <input type="checkbox" id="c1">
+                <span class="t">Scarpe comode + calze tecniche
+                  <small>Palermo è bellissima, ma i sampietrini non perdonano.</small>
+                </span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" id="c2">
+                <span class="t">Acqua + cappellino / crema
+                  <small>Il sole può essere intenso anche fuori estate.</small>
+                </span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" id="c3">
+                <span class="t">Frase utile: “Sono intollerante a glutine e lattosio”
+                  <small>Chiedi ingredienti e contaminazione (olio, panature, salse).</small>
+                </span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" id="c4">
+                <span class="t">Pausa ogni 45–60 minuti
+                  <small>Usa il cursore “Pause” in alto per aumentare il tempo stimato.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="note">
+              <strong>Suggerimento food:</strong> nei mercati e street food, chiedi sempre <em>senza panatura</em> e <em>senza salse</em>.
+              Preferisci piatti semplici (pesce alla griglia, insalate, frutta, granite senza panna).
+            </div>
+
+            <div class="actions" aria-label="Azioni rapide">
+              <button class="mini-btn good" id="btnCopyDay" type="button" title="Copia il riepilogo del giorno negli appunti">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M9 9h10v10H9V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                Copia riepilogo <span class="tag">testo</span>
+              </button>
+
+              <button class="mini-btn warn" id="btnReset" type="button" title="Azzera le tappe completate del giorno">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.35-5.65" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Reset tappe <span class="tag">giorno</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <div class="foot">
+          <div>
+            <strong>Palermo a piedi — itinerario interattivo</strong><br/>
+            <span>Progettato per 60+ con ritmo personalizzabile, pause e focus “senza glutine / senza lattosio”.</span>
+          </div>
+          <div>
+            <span><strong>Privacy:</strong> nessun dato inviato online. Lo stato delle tappe è salvato in locale sul dispositivo.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="bubble" aria-hidden="true">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+    <div class="text" id="toastText"><strong>Ok.</strong></div>
+    <button class="close" id="toastClose" type="button" aria-label="Chiudi notifica">Chiudi</button>
+  </div>
+
+  <script>
+    // --- Data: designed as walkable segments with precise turn-by-turn cues ---
+    // Note: Distances are approximate. Use "Open in Maps" for live navigation.
+    const HOTEL_JOLI = { name: "Hotel Joli (Palermo)", query: "Hotel Joli Palermo" };
+
+    const DAYS = {
+      1: {
+        title: "Centro & mercati (dolce, iconico)",
+        gist: "Teatro, centro storico, Quattro Canti, mercati e una chiusura tranquilla al tramonto.",
+        segments: [
+          {
+            id: "d1s1",
+            n: 1,
+            from: HOTEL_JOLI,
+            to: { name: "Teatro Politeama (Piazza Ruggero Settimo)", query: "Teatro Politeama Palermo" },
+            km: 0.7,
+            minutesBase: 12,
+            rest: "Panchine in piazza + bar nei dintorni.",
+            food: "Colazione: chiedi cappuccino con latte vegetale / granita senza panna.",
+            turns: [
+              "Esci dall’Hotel Joli e punta verso <strong>Via Mariano Stabile</strong>.",
+              "Prosegui fino a <strong>Via Roma</strong>.",
+              "Svolta su <strong>Via Roma</strong> in direzione di <strong>Piazza Ruggero Settimo</strong>.",
+              "Arrivo: <strong>Teatro Politeama</strong> (piazza ampia, ideale per una prima pausa)."
+            ]
+          },
+          {
+            id: "d1s2",
+            n: 2,
+            from: { name: "Teatro Politeama", query: "Teatro Politeama Palermo" },
+            to: { name: "Teatro Massimo", query: "Teatro Massimo Palermo" },
+            km: 0.75,
+            minutesBase: 13,
+            rest: "Scalinata e area pedonale per sedersi (attenzione ai gradini).",
+            food: "Snack: frutta secca / banana (molti chioschi).",
+            turns: [
+              "Dalla piazza, imbocca <strong>Via Ruggero Settimo</strong> (verso il centro).",
+              "Prosegui dritto fino a incrociare <strong>Piazza Verdi</strong>.",
+              "Arrivo: <strong>Teatro Massimo</strong> (scalinata)."
+            ]
+          },
+          {
+            id: "d1s3",
+            n: 3,
+            from: { name: "Teatro Massimo", query: "Teatro Massimo Palermo" },
+            to: { name: "Quattro Canti (Piazza Vigliena)", query: "Quattro Canti Palermo" },
+            km: 1.2,
+            minutesBase: 22,
+            rest: "Soste brevi lungo il percorso; evita ore di punta.",
+            food: "Pranzo leggero: piatti semplici (insalata/pesce) chiedendo <strong>senza glutine e senza lattosio</strong>.",
+            turns: [
+              "Dal Teatro Massimo, scendi verso il centro seguendo <strong>Via Maqueda</strong>.",
+              "Resta su Via Maqueda (zona pedonale in vari tratti): passo regolare, attenzione alla folla.",
+              "Arrivo: <strong>Quattro Canti</strong> (incrocio scenografico tra Via Maqueda e Corso Vittorio Emanuele)."
+            ]
+          },
+          {
+            id: "d1s4",
+            n: 4,
+            from: { name: "Quattro Canti", query: "Quattro Canti Palermo" },
+            to: { name: "Piazza Pretoria (Fontana Pretoria)", query: "Fontana Pretoria Palermo" },
+            km: 0.25,
+            minutesBase: 6,
+            rest: "Piazza con punti d’appoggio; attenzione ai dislivelli.",
+            food: "Acqua: riempi la borraccia se trovi fontanelle.",
+            turns: [
+              "Da Quattro Canti, dirigiti verso <strong>Piazza Pretoria</strong> (pochi minuti).",
+              "Arrivo: <strong>Fontana Pretoria</strong>."
+            ]
+          },
+          {
+            id: "d1s5",
+            n: 5,
+            from: { name: "Piazza Pretoria", query: "Piazza Pretoria Palermo" },
+            to: { name: "Mercato del Capo (zona)", query: "Mercato del Capo Palermo" },
+            km: 1.1,
+            minutesBase: 20,
+            rest: "Trova un punto tranquillo ai margini del mercato per una pausa.",
+            food: "Al mercato: privilegia <strong>grigliate</strong> e <strong>frutta</strong>. Chiedi sempre contaminazione da farine.",
+            turns: [
+              "Da Piazza Pretoria, torna verso <strong>Via Maqueda</strong>.",
+              "Risalendo in direzione Teatro Massimo, mantieni Via Maqueda fino alle vie laterali verso <strong>Mercato del Capo</strong>.",
+              "Segui la segnaletica/flussso pedonale verso la zona del mercato (stradine strette).",
+              "Arrivo: <strong>Mercato del Capo</strong> (zona)."
+            ]
+          },
+          {
+            id: "d1s6",
+            n: 6,
+            from: { name: "Mercato del Capo (zona)", query: "Mercato del Capo Palermo" },
+            to: { name: "Piazza San Domenico", query: "Piazza San Domenico Palermo" },
+            km: 1.3,
+            minutesBase: 23,
+            rest: "Piazza ampia: ottima per una pausa più lunga.",
+            food: "Merenda: granita <strong>senza panna</strong> (specificare).",
+            turns: [
+              "Esci dalla zona mercato e torna verso <strong>Via Roma</strong> (via più larga e lineare).",
+              "Percorri <strong>Via Roma</strong> in direzione sud (verso il centro storico).",
+              "Svolta verso <strong>Piazza San Domenico</strong>.",
+              "Arrivo: <strong>Piazza San Domenico</strong>."
+            ]
+          },
+          {
+            id: "d1s7",
+            n: 7,
+            from: { name: "Piazza San Domenico", query: "Piazza San Domenico Palermo" },
+            to: HOTEL_JOLI,
+            km: 0.9,
+            minutesBase: 16,
+            rest: "Rientro senza fretta.",
+            food: "Cena: chiedi “senza glutine, senza lattosio” + cotture separate.",
+            turns: [
+              "Da Piazza San Domenico, rientra su <strong>Via Roma</strong> in direzione <strong>Politeama</strong>.",
+              "Continua su Via Roma fino alle vie in prossimità dell’hotel.",
+              "Rientra verso <strong>Hotel Joli</strong>."
+            ]
+          }
+        ]
+      },
+      2: {
+        title: "Arabo-normanno (UNESCO, ma con pause)",
+        gist: "Cattedrale, Palazzo dei Normanni (esterno) e atmosfera storica, evitando tappe troppo ravvicinate.",
+        segments: [
+          {
+            id: "d2s1",
+            n: 1,
+            from: HOTEL_JOLI,
+            to: { name: "Cattedrale di Palermo", query: "Cattedrale di Palermo" },
+            km: 2.1,
+            minutesBase: 40,
+            rest: "Pausa a metà: fermati in una piazza/edicola lungo Via Roma o Corso Vittorio.",
+            food: "Colazione: opzioni frutta + caffè con latte vegetale (specificare).",
+            turns: [
+              "Esci dall’hotel e raggiungi <strong>Via Roma</strong>.",
+              "Segui Via Roma verso il centro, fino a connetterti al <strong>Corso Vittorio Emanuele</strong> (asse storico).",
+              "Prosegui sul Corso in direzione ovest (verso la Cattedrale).",
+              "Arrivo: <strong>Cattedrale di Palermo</strong>."
+            ]
+          },
+          {
+            id: "d2s2",
+            n: 2,
+            from: { name: "Cattedrale di Palermo", query: "Cattedrale di Palermo" },
+            to: { name: "Palazzo dei Normanni (esterno) / Porta Nuova", query: "Palazzo dei Normanni Palermo" },
+            km: 0.9,
+            minutesBase: 18,
+            rest: "Area ampia vicino Porta Nuova per sedersi.",
+            food: "Pranzo: scegli piatti semplici (carne/pesce alla piastra) senza salse.",
+            turns: [
+              "Dalla Cattedrale, continua lungo <strong>Corso Vittorio Emanuele</strong> verso <strong>Porta Nuova</strong>.",
+              "Tieni la direzione dritta: la strada è lineare.",
+              "Arrivo: <strong>Porta Nuova</strong> e <strong>Palazzo dei Normanni</strong> (area)."
+            ]
+          },
+          {
+            id: "d2s3",
+            n: 3,
+            from: { name: "Palazzo dei Normanni", query: "Palazzo dei Normanni Palermo" },
+            to: { name: "Mercato di Ballarò (zona)", query: "Mercato di Ballarò Palermo" },
+            km: 1.6,
+            minutesBase: 30,
+            rest: "Mercato vivace: fermati ai margini, scegli un punto ombreggiato.",
+            food: "Ballarò: frutta fresca + piatti grigliati; attenzione a fritture/panature.",
+            turns: [
+              "Dall’area del Palazzo, scendi verso il centro seguendo le vie che riportano al tessuto storico (direzione Ballarò).",
+              "Mantieni un percorso semplice: preferisci strade più larghe dove possibile.",
+              "Arrivo: <strong>zona Mercato di Ballarò</strong>."
+            ]
+          },
+          {
+            id: "d2s4",
+            n: 4,
+            from: { name: "Mercato di Ballarò (zona)", query: "Mercato di Ballarò Palermo" },
+            to: { name: "Quattro Canti", query: "Quattro Canti Palermo" },
+            km: 1.0,
+            minutesBase: 20,
+            rest: "Sosta breve a Quattro Canti prima del rientro.",
+            food: "Gelato: chiedi gusti senza latte (sorbetti) e cono senza glutine (se disponibile).",
+            turns: [
+              "Esci dalla zona del mercato e punta verso l’asse centrale (Via Maqueda).",
+              "Percorri <strong>Via Maqueda</strong> fino a <strong>Quattro Canti</strong>.",
+              "Arrivo: <strong>Quattro Canti</strong>."
+            ]
+          },
+          {
+            id: "d2s5",
+            n: 5,
+            from: { name: "Quattro Canti", query: "Quattro Canti Palermo" },
+            to: HOTEL_JOLI,
+            km: 1.8,
+            minutesBase: 34,
+            rest: "Rientro: fai una pausa a metà su Via Roma se serve.",
+            food: "Cena: chiedi contaminazione (padelle, olio, taglieri).",
+            turns: [
+              "Da Quattro Canti, raggiungi <strong>Via Roma</strong>.",
+              "Percorri Via Roma in direzione <strong>Politeama</strong>.",
+              "Rientra verso <strong>Hotel Joli</strong>."
+            ]
+          }
+        ]
+      },
+      3: {
+        title: "Mare & relax (passeggiata panoramica)",
+        gist: "Giornata più leggera: passeggiata verso il fronte mare e rientro con soste comode.",
+        segments: [
+          {
+            id: "d3s1",
+            n: 1,
+            from: HOTEL_JOLI,
+            to: { name: "Foro Italico (passeggiata)", query: "Foro Italico Palermo" },
+            km: 2.4,
+            minutesBase: 45,
+            rest: "Lungo mare: panchine e spazi aperti (vento/sole).",
+            food: "Porta acqua e uno snack sicuro (senza glutine / senza lattosio).",
+            turns: [
+              "Esci dall’hotel e raggiungi <strong>Via Roma</strong>.",
+              "Scendi lungo <strong>Via Roma</strong> in direzione del mare (verso la zona portuale/centro basso).",
+              "Prosegui fino a collegarti alla zona del lungomare e dirigiti verso <strong>Foro Italico</strong>.",
+              "Arrivo: <strong>Foro Italico</strong> (passeggiata e verde)."
+            ]
+          },
+          {
+            id: "d3s2",
+            n: 2,
+            from: { name: "Foro Italico", query: "Foro Italico Palermo" },
+            to: { name: "Piazza Marina (Giardino Garibaldi)", query: "Giardino Garibaldi Palermo" },
+            km: 1.1,
+            minutesBase: 22,
+            rest: "Giardino Garibaldi: ombra e sedute (ottimo per riposare).",
+            food: "Pranzo: scegli ristoranti con opzioni chiare e disponibili a personalizzare.",
+            turns: [
+              "Dal Foro Italico, risali verso <strong>Piazza Marina</strong> seguendo le vie interne più lineari.",
+              "Arrivo: <strong>Giardino Garibaldi</strong> (Piazza Marina)."
+            ]
+          },
+          {
+            id: "d3s3",
+            n: 3,
+            from: { name: "Piazza Marina (Giardino Garibaldi)", query: "Giardino Garibaldi Palermo" },
+            to: { name: "Via Roma (zona La Rinascente / centro)", query: "Via Roma Palermo" },
+            km: 1.3,
+            minutesBase: 26,
+            rest: "Pausa caffè in zona centrale (bagni più facili da trovare).",
+            food: "Caffè: chiedi latte vegetale; dolci: preferisci frutta/gelati sorbetto.",
+            turns: [
+              "Da Piazza Marina, punta verso <strong>Via Roma</strong> (asse ampio e comodo).",
+              "Prosegui fino a rientrare sulla direttrice centrale.",
+              "Arrivo: <strong>Via Roma (zona centro)</strong>."
+            ]
+          },
+          {
+            id: "d3s4",
+            n: 4,
+            from: { name: "Via Roma (zona centro)", query: "Via Roma Palermo" },
+            to: HOTEL_JOLI,
+            km: 1.0,
+            minutesBase: 18,
+            rest: "Rientro facile e lineare.",
+            food: "Cena finale: comunica chiaramente intolleranze + preferenze (grigliato, verdure, insalate).",
+            turns: [
+              "Risalendo <strong>Via Roma</strong> verso <strong>Politeama</strong>, mantieni un passo regolare.",
+              "Rientra nelle vie verso <strong>Hotel Joli</strong>."
+            ]
+          }
+        ]
+      }
+    };
+
+    const paceMultipliers = {
+      gentile: 1.20,
+      standard: 1.00,
+      svelto: 0.88
+    };
+
+    const els = {
+      dayPanel: document.getElementById('dayPanel'),
+      tabs: Array.from(document.querySelectorAll('.tab')),
+      pace: document.getElementById('pace'),
+      breaks: document.getElementById('breaks'),
+      breaksValue: document.getElementById('breaksValue'),
+      statDay: document.getElementById('statDay'),
+      statKm: document.getElementById('statKm'),
+      statTime: document.getElementById('statTime'),
+      statDone: document.getElementById('statDone'),
+      summaryText: document.getElementById('summaryText'),
+      btnCopyDay: document.getElementById('btnCopyDay'),
+      btnReset: document.getElementById('btnReset'),
+      btnPrint: document.getElementById('btnPrint'),
+      btnStartNow: document.getElementById('btnStartNow'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText'),
+      toastClose: document.getElementById('toastClose')
+    };
+
+    const storageKey = (day)=> `palermo-joli-itinerary:day${day}:done`;
+
+    let state = {
+      day: 1,
+      pace: els.pace.value,
+      breakExtra: Number(els.breaks.value),
+      done: loadDone(1)
+    };
+
+    function loadDone(day){
+      try{
+        const raw = localStorage.getItem(storageKey(day));
+        if(!raw) return {};
+        return JSON.parse(raw) || {};
+      }catch(e){
+        return {};
+      }
+    }
+    function saveDone(day, obj){
+      try{
+        localStorage.setItem(storageKey(day), JSON.stringify(obj));
+      }catch(e){}
+    }
+
+    function fmtKm(n){
+      return `${n.toFixed(n < 10 ? 1 : 0).replace('.', ',')} km`;
+    }
+    function minutesToText(min){
+      const h = Math.floor(min/60);
+      const m = Math.round(min%60);
+      if(h<=0) return `${m} min`;
+      if(m===0) return `${h} h`;
+      return `${h} h ${m} min`;
+    }
+
+    function mapsLink(fromQ, toQ){
+      // Use universal Google Maps directions URL. Works on most devices.
+      const base = "https://www.google.com/maps/dir/?api=1";
+      const url = `${base}&origin=${encodeURIComponent(fromQ)}&destination=${encodeURIComponent(toQ)}&travelmode=walking`;
+      return url;
+    }
+
+    function segmentMinutes(seg){
+      const mult = paceMultipliers[state.pace] ?? 1;
+      // add small cushion for navigation + crowds: 8% of base
+      const cushion = Math.ceil(seg.minutesBase * 0.08);
+      return Math.ceil(seg.minutesBase * mult) + cushion;
+    }
+
+    function dayTotals(day){
+      const segs = DAYS[day].segments;
+      const km = segs.reduce((a,s)=>a+s.km,0);
+      const minutesWalk = segs.reduce((a,s)=>a+segmentMinutes(s),0);
+      // Add extra breaks distributed: user-controlled + small default for 60+ (10 min)
+      const minutes = minutesWalk + state.breakExtra + 10;
+      const doneCount = segs.reduce((a,s)=>a + (state.done[s.id] ? 1 : 0), 0);
+      return { km, minutes, doneCount, total: segs.length };
+    }
+
+    function renderDay(day){
+      const data = DAYS[day];
+      const segs = data.segments;
+
+      const html = `
+        <div class="route" aria-label="Lista tappe del giorno ${day}">
+          ${segs.map(seg => {
+            const min = segmentMinutes(seg);
+            const done = !!state.done[seg.id];
+            const fromQ = seg.from.query || seg.from.name;
+            const toQ = seg.to.query || seg.to.name;
+            const openUrl = mapsLink(fromQ, toQ);
+
+            return `
+            <article class="stop" data-seg="${seg.id}">
+              <div class="rail" aria-hidden="true">
+                <div class="node">${seg.n}</div>
+              </div>
+
+              <div>
+                <h3>
+                  ${seg.from.name.includes("Hotel Joli") ? "<span style='color:rgba(184,87,42,.95)'>Partenza</span>: " : ""}
+                  ${escapeHtml(seg.from.name)} → <span style="color: rgba(30,111,106,.95)">${escapeHtml(seg.to.name)}</span>
+                </h3>
+
+                <div class="meta" aria-label="Dettagli tappa">
+                  <span class="chip"><span class="k" aria-hidden="true"></span>${fmtKm(seg.km)} • ${minutesToText(min)}</span>
+                  <span class="chip care"><span class="k" aria-hidden="true"></span>Pausa: ${escapeHtml(seg.rest)}</span>
+                  <span class="chip food"><span class="k" aria-hidden="true"></span>${escapeHtml(seg.food)}</span>
+                </div>
+
+                <details class="turns">
+                  <summary>
+                    <span>Indicazioni a piedi (passo passo)</span>
+                    <span class="tag">${done ? "completata" : "da fare"}</span>
+                  </summary>
+                  <div class="turnlist">
+                    <ol>
+                      ${seg.turns.map(t => `<li>${t}</li>`).join("")}
+                    </ol>
+                  </div>
+                </details>
+
+                <div class="actions">
+                  <a class="mini-btn good" href="${openUrl}" target="_blank" rel="noopener" aria-label="Apri in Mappe: ${escapeHtml(seg.from.name)} verso ${escapeHtml(seg.to.name)}">
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M10 14l8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 13v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </span>
+                    Apri in Mappe <span class="tag">a piedi</span>
+                  </a>
+
+                  <button class="mini-btn ${done ? "warn" : "good"} btnDone" type="button" data-seg="${seg.id}">
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M20 7L10 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    ${done ? "Annulla completamento" : "Completa"} <span class="tag">${done ? "undo" : "done"}</span>
+                  </button>
+
+                  <button class="mini-btn btnCopySeg" type="button" data-seg="${seg.id}" title="Copia il testo di questa tappa">
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M9 9h10v10H9V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </span>
+                    Copia tappa <span class="tag">testo</span>
+                  </button>
+                </div>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      `;
+
+      els.dayPanel.innerHTML = html;
+      updateSummary();
+      wireSegmentButtons();
+    }
+
+    function updateSummary(){
+      const day = state.day;
+      const data = DAYS[day];
+      const totals = dayTotals(day);
+
+      els.statDay.textContent = String(day);
+      els.statKm.textContent = fmtKm(totals.km);
+      els.statTime.textContent = minutesToText(totals.minutes);
+      els.statDone.textContent = `${totals.doneCount}/${totals.total}`;
+
+      els.summaryText.textContent = `${data.title}. ${data.gist} Ritmo: ${labelPace(state.pace)}. Pause extra: +${state.breakExtra} min.`;
+    }
+
+    function labelPace(p){
+      if(p==="gentile") return "Gentile";
+      if(p==="standard") return "Standard";
+      if(p==="svelto") return "Svelto";
+      return p;
+    }
+
+    function wireSegmentButtons(){
+      els.dayPanel.querySelectorAll('.btnDone').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.getAttribute('data-seg');
+          state.done[id] = !state.done[id];
+          saveDone(state.day, state.done);
+          renderDay(state.day);
+          toast(state.done[id] ? "Tappa completata." : "Completamento annullato.");
+          // scroll back to the segment after rerender
+          requestAnimationFrame(()=>{
+            const node = els.dayPanel.querySelector(`[data-seg="${CSS.escape(id)}"]`);
+            if(node) node.scrollIntoView({ behavior:'smooth', block:'center' });
+          });
+        });
+      });
+
+      els.dayPanel.querySelectorAll('.btnCopySeg').forEach(btn=>{
+        btn.addEventListener('click', async ()=>{
+          const id = btn.getAttribute('data-seg');
+          const seg = DAYS[state.day].segments.find(s=>s.id===id);
+          if(!seg) return;
+
+          const txt = segmentText(seg);
+          const ok = await copyToClipboard(txt);
+          toast(ok ? "Testo della tappa copiato negli appunti." : "Impossibile copiare automaticamente. Seleziona e copia manualmente.");
+        });
+      });
+    }
+
+    function segmentText(seg){
+      const min = segmentMinutes(seg);
+      const fromQ = seg.from.query || seg.from.name;
+      const toQ = seg.to.query || seg.to.name;
+      const url = mapsLink(fromQ, toQ);
+
+      return [
+        `Tappa ${seg.n}: ${seg.from.name} → ${seg.to.name}`,
+        `Distanza stimata: ${seg.km.toFixed(1)} km | Tempo stimato: ${min} min (ritmo: ${labelPace(state.pace)})`,
+        `Pausa consigliata: ${seg.rest}`,
+        `Food note: ${seg.food}`,
+        `Indicazioni:`,
+        ...seg.turns.map((t,i)=>`${i+1}. ${t.replace(/<[^>]+>/g,'')}`),
+        `Apri in Mappe (a piedi): ${url}`
+      ].join("\n");
+    }
+
+    function dayText(day){
+      const data = DAYS[day];
+      const totals = dayTotals(day);
+      const lines = [];
+      lines.push(`PALERMO A PIEDI — Giorno ${day}`);
+      lines.push(`${data.title}`);
+      lines.push(`${data.gist}`);
+      lines.push(`Ritmo: ${labelPace(state.pace)} | Pause extra: +${state.breakExtra} min`);
+      lines.push(`Totale stimato: ${fmtKm(totals.km)} | Tempo: ${minutesToText(totals.minutes)} | Completate: ${totals.doneCount}/${totals.total}`);
+      lines.push("");
+      data.segments.forEach(seg=>{
+        lines.push(segmentText(seg));
+        lines.push("");
+      });
+      lines.push("Nota intolleranze: chiedi sempre senza glutine e senza lattosio + attenzione a contaminazione (padelle/olio/taglieri).");
+      return lines.join("\n");
+    }
+
+    async function copyToClipboard(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(e){
+        // fallback
+        try{
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.setAttribute('readonly','');
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        }catch(err){
+          return false;
+        }
+      }
+    }
+
+    function toast(msg){
+      els.toastText.innerHTML = `<strong>Info:</strong> ${escapeHtml(msg)}`;
+      els.toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=> els.toast.classList.remove('show'), 3200);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // Tabs
+    els.tabs.forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        const day = Number(tab.dataset.day);
+        if(!DAYS[day]) return;
+
+        state.day = day;
+        state.done = loadDone(day);
+
+        els.tabs.forEach(t=> t.setAttribute('aria-selected', String(t===tab)));
+        els.dayPanel.setAttribute('aria-labelledby', tab.id);
+
+        renderDay(day);
+        toast(`Selezionato Giorno ${day}.`);
+      });
+    });
+
+    // Controls
+    els.pace.addEventListener('change', ()=>{
+      state.pace = els.pace.value;
+      renderDay(state.day);
+      toast(`Ritmo impostato su: ${labelPace(state.pace)}.`);
+    });
+
+    function updateBreaksLabel(){
+      state.breakExtra = Number(els.breaks.value);
+      els.breaksValue.textContent = `+${state.breakExtra} min`;
+    }
+    els.breaks.addEventListener('input', ()=>{
+      updateBreaksLabel();
+      updateSummary();
+    });
+    els.breaks.addEventListener('change', ()=>{
+      updateBreaksLabel();
+      renderDay(state.day);
+      toast(`Pause extra: +${state.breakExtra} min.`);
+    });
+
+    // Buttons
+    els.btnCopyDay.addEventListener('click', async ()=>{
+      const txt = dayText(state.day);
+      const ok = await copyToClipboard(txt);
+      toast(ok ? "Riepilogo del giorno copiato negli appunti." : "Impossibile copiare automaticamente.");
+    });
+
+    els.btnReset.addEventListener('click', ()=>{
+      if(!confirm("Vuoi azzerare le tappe completate per questo giorno?")) return;
+      state.done = {};
+      saveDone(state.day, state.done);
+      renderDay(state.day);
+      toast("Tappe del giorno azzerate.");
+    });
+
+    els.btnPrint.addEventListener('click', ()=> window.print());
+
+    els.btnStartNow.addEventListener('click', ()=>{
+      const seg = DAYS[state.day].segments[0];
+      const url = mapsLink(seg.from.query || seg.from.name, seg.to.query || seg.to.name);
+      window.open(url, "_blank", "noopener");
+      toast("Aperto il primo tratto in Mappe.");
+    });
+
+    els.toastClose.addEventListener('click', ()=> els.toast.classList.remove('show'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('in');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el, i)=>{
+      el.style.transitionDelay = `${Math.min(i*90, 240)}ms`;
+      io.observe(el);
+    });
+
+    // Init
+    updateBreaksLabel();
+    renderDay(state.day);
+  </script>
+</body>
+</html>
+
+
+
+
+Follow-up
+
+Convertila in applicazione
+
+
+Ho già fornito il codice completo di un'applicazione web interattiva per l'itinerario di tre giorni a Palermo a piedi, con indicazioni dettagliate, gestione del ritmo, pause, checklist per intolleranze e integrazione con mappe esterne.
+
+Per trasformare questo codice in un'applicazione funzionante, ecco i passaggi pratici:
+
+Come trasformare il codice HTML fornito in un'applicazione web interattiva
+1. Salva il codice in un file .html
+Apri un editor di testo (es. Visual Studio Code, Sublime Text, Notepad++).
+Copia tutto il codice HTML che ti ho fornito.
+Salvalo con un nome come palermo-itinerario.html.
+2. Apri il file nel browser
+Apri il file salvato con un browser moderno (Chrome, Firefox, Edge, Opera).
+L'applicazione si caricherà e sarà completamente interattiva, senza bisogno di connessione internet (tranne per aprire Google Maps per la navigazione).
+3. (Opzionale) Pubblica online
+Se vuoi renderla accessibile da qualsiasi dispositivo, puoi caricare il file su un hosting web o su piattaforme gratuite come GitHub Pages.
+Basta caricare il file .html e condividerne l'URL.
+4. Funzionalità principali già incluse
+Selezione giorno (1, 2, 3) con itinerari dettagliati.
+Indicazioni passo-passo per ogni tappa.
+Calcolo tempi e distanze adattati al ritmo scelto.
+Gestione pause extra.
+Pulsanti per aprire i percorsi in Google Maps.
+Checklist per intolleranze e consigli pratici.
+Salvataggio locale dello stato di completamento tappe.
+Copia testo itinerario e singole tappe.
+Stampa o salvataggio PDF tramite funzione browser.
+Notifiche toast per feedback utente.
+Se vuoi, posso aiutarti a creare una versione più avanzata (es. app mobile, app desktop con Electron, o integrazione con API di mappe offline), ma questa versione HTML è già un'applicazione web completa e interattiva.
+
+Se desideri, posso anche fornirti istruzioni dettagliate per:
+
+Come caricare il file su GitHub Pages.
+Come trasformare questo codice in un'app mobile con strumenti come Cordova o Capacitor.
+Come aggiungere funzionalità offline avanzate.
+Fammi sapere!
+
+
+
+
+
+Follow-up
+
+Si
+
+
+Perfetto! Procediamo con una guida passo passo per pubblicare l’applicazione web interattiva su GitHub Pages, così potrai avere il tuo itinerario accessibile online da qualsiasi dispositivo.
+
+Guida rapida per pubblicare l’app HTML su GitHub Pages
+1. Crea un account GitHub (se non ce l’hai)
+Vai su https://github.com e registrati gratuitamente.
+2. Crea un nuovo repository
+Dopo il login, clicca su New repository.
+Dai un nome al repository, ad esempio palermo-itinerario.
+Puoi lasciarlo pubblico.
+Non selezionare nessun file README o .gitignore (li aggiungeremo dopo).
+Clicca su Create repository.
+3. Carica il file HTML
+Nel repository appena creato, clicca su Add file → Upload files.
+Trascina il file palermo-itinerario.html (quello con il codice che ti ho fornito).
+Clicca su Commit changes in basso per caricare il file.
+4. Imposta GitHub Pages
+Vai nella scheda Settings del repository.
+Nel menu a sinistra, clicca su Pages.
+In "Source", seleziona il branch main (o master) e la cartella /root (root).
+Salva.
+Dopo qualche secondo, GitHub ti fornirà un link pubblico tipo:
+https://tuo-nome-utente.github.io/palermo-itinerario.html
+5. Accedi all’applicazione
+Apri il link fornito da GitHub Pages nel browser.
+La tua applicazione interattiva sarà online e funzionante.
+Consigli aggiuntivi
+Se vuoi che l’app si apra direttamente senza dover digitare il nome del file .html, rinomina il file in index.html e caricalo così.
+Puoi aggiornare il file in qualsiasi momento caricando una nuova versione e facendo commit.
+GitHub Pages è gratuito e supporta HTTPS.
+Se vuoi, posso aiutarti a preparare il file index.html pronto per il caricamento o guidarti passo passo nella procedura.
+
+Fammi sapere come preferisci procedere!
+
+
+
+
+
+Follow-up
+
+Esegui tutto tu
+
+
+
+
+
+Fonti
+
+Non posso eseguire direttamente l'upload o la pubblicazione su GitHub per te, perché richiede accesso personale e autenticazione con il tuo account GitHub, che non posso gestire.
+
+Tuttavia, posso guidarti passo passo in modo molto dettagliato e assisterti in ogni fase del processo, oppure posso aiutarti a preparare tutto il materiale necessario (file index.html pronto, istruzioni personalizzate).
+
+Se vuoi, posso anche aiutarti a creare uno script o un file README con tutte le istruzioni per rendere il processo il più semplice possibile.
+
+Fammi sapere come preferisci procedere!
+
+
+
+
+
+Follow-up
+
+Dammi di nuovo il codice
+
+
+Ecco di nuovo il codice completo dell’applicazione interattiva per l’itinerario di tre giorni a Palermo a piedi, con indicazioni dettagliate, gestione del ritmo, pause, checklist per intolleranze e integrazione con mappe esterne:
+
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Palermo a piedi (3 giorni) — Itinerario interattivo | Hotel Joli</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500,650,800&family=Manrope:wght@300,400,500,600,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbf7f1;
+      --paper: rgba(255,255,255,.72);
+      --paper2: rgba(255,255,255,.56);
+      --ink: #171512;
+      --muted: rgba(23,21,18,.66);
+      --soft: rgba(23,21,18,.10);
+      --soft2: rgba(23,21,18,.06);
+      --accent: #b8572a;      /* terracotta */
+      --accent2:#1e6f6a;      /* teal */
+      --gold:#c9a227;
+      --danger:#b32e2e;
+      --ok:#1f7a4f;
+
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 12px;
+
+      --shadow: 0 18px 50px rgba(23,21,18,.10);
+      --shadow2: 0 10px 28px rgba(23,21,18,.10);
+      --stroke: 1px solid rgba(23,21,18,.10);
+
+      --max: 1180px;
+
+      --h1: clamp(2.0rem, 4.2vw, 4.0rem);
+      --h2: clamp(1.4rem, 2.4vw, 2.2rem);
+      --h3: clamp(1.05rem, 1.6vw, 1.35rem);
+      --p: clamp(.98rem, 1.2vw, 1.06rem);
+
+      --step-minutes: 10; /* used for gentle pacing estimates */
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(200,162,39,.18), transparent 55%),
+        radial-gradient(900px 540px at 95% 10%, rgba(30,111,106,.16), transparent 52%),
+        radial-gradient(900px 600px at 50% 105%, rgba(184,87,42,.16), transparent 56%),
+        linear-gradient(180deg, #fffaf2, var(--bg));
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; }
+    button, input, select{ font:inherit; }
+    :focus-visible{ outline: 3px solid rgba(30,111,106,.35); outline-offset: 3px; border-radius: 10px; }
+
+    /* Decorative “Sicily” texture */
+    .noise{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.08;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+      mix-blend-mode:multiply;
+    }
+
+    /* Layout */
+    .wrap{ max-width: var(--max); margin:0 auto; padding: 20px; }
+    header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(251,247,241,.82), rgba(251,247,241,.58));
+      border-bottom: 1px solid rgba(23,21,18,.08);
+    }
+
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap: 14px;
+      padding: 12px 0;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap: 12px;
+      min-width: 240px;
+    }
+    .mark{
+      width: 42px; height: 42px; border-radius: 14px;
+      background:
+        radial-gradient(14px 14px at 30% 35%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(18px 18px at 75% 20%, rgba(255,255,255,.65), transparent 62%),
+        linear-gradient(135deg, rgba(184,87,42,.95), rgba(201,162,39,.78), rgba(30,111,106,.92));
+      box-shadow: 0 14px 30px rgba(23,21,18,.12);
+      border: 1px solid rgba(255,255,255,.55);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:-20%;
+      background:
+        conic-gradient(from 180deg, rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0));
+      transform: rotate(22deg);
+      opacity:.28;
+    }
+    .brand h1{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 1.05rem;
+      letter-spacing:.2px;
+      line-height:1.05;
+    }
+    .brand p{
+      margin:.12rem 0 0;
+      font-size:.88rem;
+      color: var(--muted);
+    }
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+      align-items:center;
+    }
+
+    .pill{
+      display:flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(23,21,18,.10);
+      box-shadow: 0 10px 24px rgba(23,21,18,.08);
+    }
+    .pill label{
+      font-size:.86rem;
+      color: var(--muted);
+      white-space:nowrap;
+    }
+    .pill select, .pill input[type="range"]{
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 0;
+      outline:none;
+    }
+    .pill select{
+      cursor:pointer;
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+    .pill .value{
+      font-variant-numeric: tabular-nums;
+      font-size:.9rem;
+      font-weight:650;
+      color: rgba(23,21,18,.78);
+      min-width: 54px;
+      text-align:right;
+    }
+
+    .btn{
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.62);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(23,21,18,.08);
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(23,21,18,.12); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(30,111,106,.92), rgba(184,87,42,.92));
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 18px 40px rgba(30,111,106,.18);
+    }
+    .btn.primary:hover{ box-shadow: 0 22px 54px rgba(30,111,106,.22); }
+
+    .icon{
+      width: 18px; height:18px; display:inline-block;
+    }
+    .icon svg{ width:100%; height:100%; }
+
+    /* Hero */
+    .hero{
+      padding: 28px 0 10px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      border-radius: var(--radius-xl);
+      border: var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.45));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-card.main{
+      padding: 22px 22px 18px;
+      min-height: 280px;
+    }
+
+    .headline{
+      margin: 0;
+      font-family: Fraunces, serif;
+      font-size: var(--h1);
+      line-height: 1.02;
+      letter-spacing: -0.6px;
+    }
+    .subhead{
+      margin: 12px 0 0;
+      font-size: var(--p);
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .badges{
+      margin-top: 16px;
+      display:flex; flex-wrap:wrap; gap:10px;
+    }
+    .badge{
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(23,21,18,.10);
+      display:flex; align-items:center; gap:10px;
+      color: rgba(23,21,18,.86);
+    }
+    .badge strong{ font-weight:800; }
+    .badge .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 6px rgba(30,111,106,.12);
+    }
+    .badge.warn .dot{ background: var(--gold); box-shadow: 0 0 0 6px rgba(201,162,39,.14); }
+    .badge.food .dot{ background: var(--accent); box-shadow: 0 0 0 6px rgba(184,87,42,.14); }
+
+    .hero-card.side{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      position:relative;
+    }
+
+    .mini-title{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 1.15rem;
+      letter-spacing: .2px;
+    }
+    .small{
+      margin:0;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height:1.45;
+    }
+
+    .maplike{
+      margin-top:auto;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      background:
+        radial-gradient(140px 110px at 25% 30%, rgba(184,87,42,.22), transparent 62%),
+        radial-gradient(140px 110px at 75% 40%, rgba(30,111,106,.20), transparent 64%),
+        linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.42));
+      height: 170px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .maplike svg{ position:absolute; inset:0; width:100%; height:100%; }
+    .pin{
+      position:absolute;
+      width: 10px; height:10px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 8px rgba(30,111,106,.14);
+      transform: translate(-50%,-50%);
+    }
+    .pin.start{ left:18%; top:58%; background: var(--accent); box-shadow: 0 0 0 8px rgba(184,87,42,.14); }
+    .pin.mid{ left:56%; top:42%; }
+    .pin.end{ left:78%; top:68%; background: var(--gold); box-shadow: 0 0 0 8px rgba(201,162,39,.14); }
+
+    /* Main */
+    main{ padding: 10px 0 40px; }
+    .content{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      align-items:start;
+    }
+
+    .panel{
+      border-radius: var(--radius-xl);
+      border: var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .panel .panel-head{
+      padding: 16px 18px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      border-bottom: 1px solid rgba(23,21,18,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.44));
+    }
+    .panel .panel-head h2{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: var(--h2);
+      letter-spacing:-.3px;
+      line-height:1.1;
+    }
+    .panel .panel-head p{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+      max-width: 72ch;
+    }
+    .panel .panel-body{ padding: 16px 18px 18px; }
+
+    /* Tabs days */
+    .day-tabs{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .tab{
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.58);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      display:flex; align-items:center; gap:10px;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+      user-select:none;
+    }
+    .tab:hover{ transform: translateY(-1px); }
+    .tab[aria-selected="true"]{
+      background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.50));
+      border-color: rgba(30,111,106,.40);
+      box-shadow: 0 10px 26px rgba(30,111,106,.12);
+    }
+    .tab .n{
+      width: 26px; height:26px; border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(30,111,106,.12);
+      color: rgba(30,111,106,.95);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab[aria-selected="true"] .n{
+      background: rgba(30,111,106,.16);
+    }
+    .tab .label{ font-weight: 750; }
+    .tab .meta{
+      color: var(--muted);
+      font-size:.9rem;
+    }
+
+    /* Route list (not cards) */
+    .route{
+      margin-top: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      overflow:hidden;
+      background: rgba(255,255,255,.45);
+    }
+    .stop{
+      display:grid;
+      grid-template-columns: 58px 1fr;
+      gap: 14px;
+      padding: 14px 14px;
+      border-top: 1px solid rgba(23,21,18,.08);
+      align-items:start;
+      position:relative;
+    }
+    .stop:first-child{ border-top:none; }
+    .rail{
+      position:relative;
+      padding-top: 2px;
+    }
+    .rail:before{
+      content:"";
+      position:absolute;
+      left: 26px;
+      top: 34px;
+      bottom: -16px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(30,111,106,.0), rgba(30,111,106,.35), rgba(30,111,106,.0));
+    }
+    .stop:last-child .rail:before{ display:none; }
+    .node{
+      width: 22px; height:22px;
+      border-radius: 10px;
+      border: 1px solid rgba(23,21,18,.14);
+      background: radial-gradient(10px 10px at 30% 35%, rgba(255,255,255,.9), rgba(255,255,255,.2)),
+                  linear-gradient(135deg, rgba(30,111,106,.30), rgba(184,87,42,.22));
+      display:grid; place-items:center;
+      font-size:.75rem;
+      font-weight:800;
+      color: rgba(23,21,18,.78);
+      margin-left: 15px;
+      box-shadow: 0 10px 20px rgba(23,21,18,.08);
+    }
+
+    .stop h3{
+      margin: 0;
+      font-family: Fraunces, serif;
+      font-size: var(--h3);
+      letter-spacing: -.2px;
+      line-height: 1.15;
+    }
+    .stop .meta{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height:1.5;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.60);
+      font-size: .9rem;
+      color: rgba(23,21,18,.82);
+      white-space:nowrap;
+    }
+    .chip .k{
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 5px rgba(30,111,106,.12);
+    }
+    .chip.food .k{ background: var(--accent); box-shadow: 0 0 0 5px rgba(184,87,42,.14); }
+    .chip.rest .k{ background: var(--gold); box-shadow: 0 0 0 5px rgba(201,162,39,.14); }
+    .chip.care .k{ background: rgba(23,21,18,.55); box-shadow: 0 0 0 5px rgba(23,21,18,.10); }
+
+    details.turns{
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.56);
+      overflow:hidden;
+    }
+    details.turns summary{
+      cursor:pointer;
+      padding: 10px 12px;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      font-weight: 750;
+    }
+    details.turns summary::-webkit-details-marker{ display:none; }
+    .turnlist{
+      padding: 0 12px 12px;
+      color: rgba(23,21,18,.80);
+      font-size: .95rem;
+      line-height:1.55;
+    }
+    .turnlist ol{
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .turnlist li{ margin: 6px 0; color: rgba(23,21,18,.78); }
+    .turnlist li strong{ color: rgba(23,21,18,.92); }
+
+    .actions{
+      margin-top: 10px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .mini-btn{
+      border-radius: 999px;
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.62);
+      padding: 9px 11px;
+      cursor:pointer;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      box-shadow: 0 10px 22px rgba(23,21,18,.08);
+    }
+    .mini-btn:hover{ transform: translateY(-1px); }
+    .mini-btn:active{ transform: translateY(0px) scale(.99); }
+    .mini-btn.good{ border-color: rgba(31,122,79,.25); }
+    .mini-btn.good .tag{ background: rgba(31,122,79,.12); color: rgba(31,122,79,.95); }
+    .mini-btn.warn{ border-color: rgba(201,162,39,.30); }
+    .mini-btn.warn .tag{ background: rgba(201,162,39,.14); color: rgba(140,110,12,.98); }
+    .tag{
+      font-size:.82rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(23,21,18,.05);
+      color: rgba(23,21,18,.78);
+    }
+
+    /* Right column: summary + checklist */
+    .sticky{
+      position:sticky;
+      top: 86px;
+    }
+    .summary{
+      padding: 16px 18px 18px;
+    }
+    .summary h2{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: 1.55rem;
+      letter-spacing:-.3px;
+    }
+    .summary p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height:1.5;
+    }
+
+    .statbar{
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.56);
+      overflow:hidden;
+    }
+    .statrow{
+      display:flex; justify-content:space-between; gap:10px;
+      padding: 11px 12px;
+      border-top: 1px solid rgba(23,21,18,.08);
+      align-items:baseline;
+    }
+    .statrow:first-child{ border-top:none; }
+    .statrow .k{ color: var(--muted); font-size:.92rem; }
+    .statrow .v{ font-weight: 850; letter-spacing:.2px; font-variant-numeric: tabular-nums; }
+
+    .checklist{
+      margin-top: 14px;
+      padding: 14px 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.56);
+    }
+    .checklist h3{
+      margin:0 0 10px;
+      font-family: Fraunces, serif;
+      font-size: 1.1rem;
+      letter-spacing:-.2px;
+    }
+    .check{
+      display:flex; align-items:flex-start; gap:10px;
+      padding: 9px 8px;
+      border-radius: 12px;
+      transition: background .16s ease;
+    }
+    .check:hover{ background: rgba(23,21,18,.04); }
+    .check input{ transform: translateY(3px); }
+    .check .t{ font-size:.96rem; color: rgba(23,21,18,.84); line-height:1.35; }
+    .check .t small{ display:block; margin-top:3px; color: var(--muted); font-size:.88rem; }
+
+    .note{
+      margin-top: 14px;
+      padding: 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(184,87,42,.22);
+      background: linear-gradient(180deg, rgba(184,87,42,.10), rgba(255,255,255,.52));
+      color: rgba(23,21,18,.82);
+      font-size: .95rem;
+      line-height:1.5;
+    }
+    .note strong{ color: rgba(23,21,18,.92); }
+
+    footer{
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    footer .foot{
+      border-top: 1px solid rgba(23,21,18,.10);
+      padding-top: 14px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:flex-start; justify-content:space-between;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: min(720px, calc(100% - 24px));
+      border-radius: 18px;
+      border: 1px solid rgba(23,21,18,.12);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 44px rgba(23,21,18,.14);
+      padding: 12px 12px;
+      display:none;
+      align-items:flex-start;
+      gap: 12px;
+    }
+    .toast.show{ display:flex; animation: pop .24s ease; }
+    @keyframes pop{
+      from{ opacity:0; transform: translateX(-50%) translateY(10px) scale(.99); }
+      to{ opacity:1; transform: translateX(-50%) translateY(0px) scale(1); }
+    }
+    .toast .bubble{
+      width: 34px; height:34px; border-radius: 14px;
+      background: rgba(30,111,106,.12);
+      display:grid; place-items:center;
+      border: 1px solid rgba(30,111,106,.20);
+      flex: 0 0 auto;
+    }
+    .toast .text{
+      flex:1;
+      color: rgba(23,21,18,.82);
+      font-size: .95rem;
+      line-height:1.35;
+    }
+    .toast .text strong{ color: rgba(23,21,18,.92); }
+    .toast .close{
+      border: 1px solid rgba(23,21,18,.10);
+      background: rgba(255,255,255,.60);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+    }
+
+    /* Reveal */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Print */
+    @media print{
+      header, .toast, .controls, .actions, .mini-btn, .pill, .tab{ display:none !important; }
+      body{ background:#fff; }
+      .panel, .hero-card{ box-shadow:none; background:#fff; }
+      .content{ grid-template-columns: 1fr; }
+      .sticky{ position:static; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .content{ grid-template-columns: 1fr; }
+      .sticky{ position:static; top:auto; }
+      .brand{ min-width:auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand" aria-label="Titolo applicazione">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <h1>Palermo a piedi — 3 giorni</h1>
+            <p>Partenza: <strong>Hotel Joli</strong> • Ritmo dolce per 60+ • Senza glutine & lattosio</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Controlli itinerario">
+          <div class="pill" title="Scegli il livello di ritmo. Influenza la stima tempi (non la distanza).">
+            <label for="pace">Ritmo</label>
+            <select id="pace" aria-label="Seleziona il ritmo di camminata">
+              <option value="gentile" selected>Gentile</option>
+              <option value="standard">Standard</option>
+              <option value="svelto">Svelto</option>
+            </select>
+          </div>
+
+          <div class="pill" title="Aumenta o riduci le pause consigliate (utile per 60+).">
+            <label for="breaks">Pause</label>
+            <input id="breaks" type="range" min="0" max="20" step="5" value="10" aria-label="Minuti extra di pause consigliate" />
+            <div class="value" id="breaksValue">+10 min</div>
+          </div>
+
+          <button class="btn" id="btnPrint" type="button" title="Stampa o salva in PDF">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 8V4h10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 17h10v3H7v-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            Stampa
+          </button>
+
+          <button class="btn primary" id="btnStartNow" type="button" title="Apri il primo tratto del giorno selezionato">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M10 7l7 5-7 5V7Z" fill="currentColor"/><path d="M4.5 12a7.5 7.5 0 1 0 15 0 7.5 7.5 0 0 0-15 0Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            Inizia ora
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-card main reveal">
+          <h2 class="headline">Tre giorni “a passo palermitano”.</h2>
+          <p class="subhead">
+            Un itinerario <strong>camminabile</strong>, con <strong>indicazioni strada per strada</strong>, pause frequenti e suggerimenti pratici per
+            <strong>intolleranza a glutine e lattosio</strong>. Nessuna immagine esterna: tutto offline-friendly.
+          </p>
+
+          <div class="badges" role="list" aria-label="Punti chiave">
+            <div class="badge" role="listitem"><span class="dot" aria-hidden="true"></span><strong>Partenza:</strong> Hotel Joli</div>
+            <div class="badge warn" role="listitem"><span class="dot" aria-hidden="true"></span><strong>Ritmo:</strong> 60+ con pause</div>
+            <div class="badge food" role="listitem"><span class="dot" aria-hidden="true"></span><strong>Food:</strong> richiesta “senza glutine / senza lattosio”</div>
+          </div>
+
+          <div class="note" style="margin-top:16px;">
+            <strong>Nota importante:</strong> le distanze/tempi sono stime. Le “indicazioni precise” sono basate su strade e piazze note; per sicurezza,
+            usa anche la navigazione del telefono tramite i pulsanti <em>Apri in Mappe</em>.
+          </div>
+        </div>
+
+        <aside class="hero-card side reveal" aria-label="Panoramica rapida">
+          <h3 class="mini-title">Panoramica</h3>
+          <p class="small">
+            Seleziona un giorno e apri i tratti in Mappe. Spunta le tappe completate, aggiungi pause e genera un riepilogo stampabile.
+          </p>
+
+          <div class="maplike" aria-hidden="true">
+            <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="rgba(30,111,106,.55)"/>
+                  <stop offset="1" stop-color="rgba(184,87,42,.55)"/>
+                </linearGradient>
+              </defs>
+              <path d="M55,165 C120,120 180,210 245,165 C320,115 360,92 430,110 C500,130 530,195 560,188"
+                    fill="none" stroke="url(#r)" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+              <path d="M75,190 C145,150 190,200 260,185 C340,170 365,145 450,150 C520,155 540,205 565,215"
+                    fill="none" stroke="rgba(23,21,18,.18)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 8"/>
+              <circle cx="108" cy="152" r="7" fill="rgba(184,87,42,.85)"/>
+              <circle cx="345" cy="112" r="7" fill="rgba(30,111,106,.85)"/>
+              <circle cx="520" cy="190" r="7" fill="rgba(201,162,39,.9)"/>
+            </svg>
+            <div class="pin start" title="Hotel Joli"></div>
+            <div class="pin mid" title="Centro storico"></div>
+            <div class="pin end" title="Relax / panorama"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="content">
+        <section class="panel reveal" aria-label="Itinerario giorno per giorno">
+          <div class="panel-head">
+            <div>
+              <h2>Itinerario dettagliato</h2>
+              <p>
+                Ogni tappa include: distanza stimata, tempo (adattato al ritmo), e una sequenza di indicazioni a piedi.
+                Usa “Completa” per tenere traccia e “Apri in Mappe” per la navigazione.
+              </p>
+            </div>
+
+            <div class="day-tabs" role="tablist" aria-label="Seleziona il giorno">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="dayPanel" id="tab-day1" data-day="1" type="button">
+                <span class="n">1</span>
+                <span>
+                  <span class="label">Centro & mercati</span><br/>
+                  <span class="meta">classici + pause</span>
+                </span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="dayPanel" id="tab-day2" data-day="2" type="button">
+                <span class="n">2</span>
+                <span>
+                  <span class="label">Arabo-normanno</span><br/>
+                  <span class="meta">monumenti “UNESCO”</span>
+                </span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="dayPanel" id="tab-day3" data-day="3" type="button">
+                <span class="n">3</span>
+                <span>
+                  <span class="label">Mare & relax</span><br/>
+                  <span class="meta">passeggiata panoramica</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-body" id="dayPanel" role="tabpanel" aria-labelledby="tab-day1">
+            <!-- injected -->
+          </div>
+        </section>
+
+        <aside class="panel sticky reveal" aria-label="Riepilogo e strumenti">
+          <div class="summary">
+            <h2>Riepilogo del giorno</h2>
+            <p id="summaryText">
+              Seleziona un giorno per vedere la distanza totale, il tempo stimato e le tappe completate.
+            </p>
+
+            <div class="statbar" aria-label="Statistiche">
+              <div class="statrow">
+                <div class="k">Giorno</div>
+                <div class="v" id="statDay">1</div>
+              </div>
+              <div class="statrow">
+                <div class="k">Distanza stimata</div>
+                <div class="v" id="statKm">—</div>
+              </div>
+              <div class="statrow">
+                <div class="k">Tempo stimato (con pause)</div>
+                <div class="v" id="statTime">—</div>
+              </div>
+              <div class="statrow">
+                <div class="k">Tappe completate</div>
+                <div class="v" id="statDone">0/0</div>
+              </div>
+            </div>
+
+            <div class="checklist" aria-label="Checklist comfort 60+ e intolleranze">
+              <h3>Checklist “senza stress”</h3>
+
+              <label class="check">
+                <input type="checkbox" id="c1">
+                <span class="t">Scarpe comode + calze tecniche
+                  <small>Palermo è bellissima, ma i sampietrini non perdonano.</small>
+                </span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" id="c2">
+                <span class="t">Acqua + cappellino / crema
+                  <small>Il sole può essere intenso anche fuori estate.</small>
+                </span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" id="c3">
+                <span class="t">Frase utile: “Sono intollerante a glutine e lattosio”
+                  <small>Chiedi ingredienti e contaminazione (olio, panature, salse).</small>
+                </span>
+              </label>
+
+              <label class="check">
+                <input type="checkbox" id="c4">
+                <span class="t">Pausa ogni 45–60 minuti
+                  <small>Usa il cursore “Pause” in alto per aumentare il tempo stimato.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="note">
+              <strong>Suggerimento food:</strong> nei mercati e street food, chiedi sempre <em>senza panatura</em> e <em>senza salse</em>.
+              Preferisci piatti semplici (pesce alla griglia, insalate, frutta, granite senza panna).
+            </div>
+
+            <div class="actions" aria-label="Azioni rapide">
+              <button class="mini-btn good" id="btnCopyDay" type="button" title="Copia il riepilogo del giorno negli appunti">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M9 9h10v10H9V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                Copia riepilogo <span class="tag">testo</span>
+              </button>
+
+              <button class="mini-btn warn" id="btnReset" type="button" title="Azzera le tappe completate del giorno">
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.35-5.65" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Reset tappe <span class="tag">giorno</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <div class="foot">
+          <strong>Palermo a piedi — itinerario interattivo</strong><br/>
+          <span>Progettato per 60+ con ritmo personalizzabile, pause e focus “senza glutine / senza lattosio”.</span><br/>
+          <span>Privacy: nessun dato inviato online. Lo stato delle tappe è salvato in locale sul dispositivo.</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="bubble" aria-hidden="true">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 7L10 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+    <div class="text" id="toastText"><strong>Ok.</strong></div>
+    <button class="close" id="toastClose" type="button" aria-label="Chiudi notifica">Chiudi</button>
+  </div>
+
+  <script>
+    // --- Data: designed as walkable segments with precise turn-by-turn cues ---
+    // Note: Distances are approximate. Use "Open in Maps" for live navigation.
+    const HOTEL_JOLI = { name: "Hotel Joli (Palermo)", query: "Hotel Joli Palermo" };
+
+    const DAYS = {
+      1: {
+        title: "Centro & mercati (dolce, iconico)",
+        gist: "Teatro, centro storico, Quattro Canti, mercati e una chiusura tranquilla al tramonto.",
+        segments: [
+          {
+            id: "d1s1",
+            n: 1,
+            from: HOTEL_JOLI,
+            to: { name: "Teatro Politeama (Piazza Ruggero Settimo)", query: "Teatro Politeama Palermo" },
+            km: 0.7,
+            minutesBase: 12,
+            rest: "Panchine in piazza + bar nei dintorni.",
+            food: "Colazione: chiedi cappuccino con latte vegetale / granita senza panna.",
+            turns: [
+              "Esci dall’Hotel Joli e punta verso <strong>Via Mariano Stabile</strong>.",
+              "Prosegui fino a <strong>Via Roma</strong>.",
+              "Svolta su <strong>Via Roma</strong> in direzione di <strong>Piazza Ruggero Settimo</strong>.",
+              "Arrivo: <strong>Teatro Politeama</strong> (piazza ampia, ideale per una prima pausa)."
+            ]
+          },
+          {
+            id: "d1s2",
+            n: 2,
+            from: { name: "Teatro Politeama", query: "Teatro Politeama Palermo" },
+            to: { name: "Teatro Massimo", query: "Teatro Massimo Palermo" },
+            km: 0.75,
+            minutesBase: 13,
+            rest: "Scalinata e area pedonale per sedersi (attenzione ai gradini).",
+            food: "Snack: frutta secca / banana (molti chioschi).",
+            turns: [
+              "Dalla piazza, imbocca <strong>Via Ruggero Settimo</strong> (verso il centro).",
+              "Prosegui dritto fino a incrociare <strong>Piazza Verdi</strong>.",
+              "Arrivo: <strong>Teatro Massimo</strong> (scalinata)."
+            ]
+          },
+          {
+            id: "d1s3",
+            n: 3,
+            from: { name: "Teatro Massimo", query: "Teatro Massimo Palermo" },
+            to: { name: "Quattro Canti (Piazza Vigliena)", query: "Quattro Canti Palermo" },
+            km: 1.2,
+            minutesBase: 22,
+            rest: "Soste brevi lungo il percorso; evita ore di punta.",
+            food: "Pranzo leggero: piatti semplici (insalata/pesce) chiedendo <strong>senza glutine e senza lattosio</strong>.",
+            turns: [
+              "Dal Teatro Massimo, scendi verso il centro seguendo <strong>Via Maqueda</strong>.",
+              "Resta su Via Maqueda (zona pedonale in vari tratti): passo regolare, attenzione alla folla.",
+              "Arrivo: <strong>Quattro Canti</strong> (incrocio scenografico tra Via Maqueda e Corso Vittorio Emanuele)."
+            ]
+          },
+          {
+            id: "d1s4",
+            n: 4,
+            from: { name: "Quattro Canti", query: "Quattro Canti Palermo" },
+            to: { name: "Piazza Pretoria (Fontana Pretoria)", query: "Fontana Pretoria Palermo" },
+            km: 0.25,
+            minutesBase: 6,
+            rest: "Piazza con punti d’appoggio; attenzione ai dislivelli.",
+            food: "Acqua: riempi la borraccia se trovi fontanelle.",
+            turns: [
+              "Da Quattro Canti, dirigiti verso <strong>Piazza Pretoria</strong> (pochi minuti).",
+              "Arrivo: <strong>Fontana Pretoria</strong>."
+            ]
+          },
+          {
+            id: "d1s5",
+            n: 5,
+            from: { name: "Piazza Pretoria", query: "Piazza Pretoria Palermo" },
+            to: { name: "Mercato del Capo (zona)", query: "Mercato del Capo Palermo" },
+            km: 1.1,
+            minutesBase: 20,
+            rest: "Trova un punto tranquillo ai margini del mercato per una pausa.",
+            food: "Al mercato: privilegia <strong>grigliate</strong> e <strong>frutta</strong>. Chiedi sempre contaminazione da farine.",
+            turns: [
+              "Da Piazza Pretoria, torna verso <strong>Via Maqueda</strong>.",
+              "Risalendo in direzione Teatro Massimo, mantieni Via Maqueda fino alle vie laterali verso <strong>Mercato del Capo</strong>.",
+              "Segui la segnaletica/flussso pedonale verso la zona del mercato (stradine strette).",
+              "Arrivo: <strong>Mercato del Capo</strong> (zona)."
+            ]
+          },
+          {
+            id: "d1s6",
+            n: 6,
+            from: { name: "Mercato del Capo (zona)", query: "Mercato del Capo Palermo" },
+            to: { name: "Piazza San Domenico", query: "Piazza San Domenico Palermo" },
+            km: 1.3,
+            minutesBase: 23,
+            rest: "Piazza ampia: ottima per una pausa più lunga.",
+            food: "Merenda: granita <strong>senza panna</strong> (specificare).",
+            turns: [
+              "Esci dalla zona mercato e torna verso <strong>Via Roma</strong> (via più larga e lineare).",
+              "Percorri <strong>Via Roma</strong> in direzione sud (verso il centro storico).",
+              "Svolta verso <strong>Piazza San Domenico</strong>.",
+              "Arrivo: <strong>Piazza San Domenico</strong>."
+            ]
+          },
+          {
+            id: "d1s7",
+            n: 7,
+            from: { name: "Piazza San Domenico", query: "Piazza San Domenico Palermo" },
+            to: HOTEL_JOLI,
+            km: 0.9,
+            minutesBase: 16,
+            rest: "Rientro senza fretta.",
+            food: "Cena: chiedi “senza glutine, senza lattosio” + cotture separate.",
+            turns: [
+              "Da Piazza San Domenico, rientra su <strong>Via Roma</strong> in direzione <strong>Politeama</strong>.",
+              "Continua su Via Roma fino alle vie in prossimità dell’hotel.",
+              "Rientra verso <strong>Hotel Joli</strong>."
+            ]
+          }
+        ]
+      },
+      2: {
+        title: "Arabo-normanno (UNESCO, ma con pause)",
+        gist: "Cattedrale, Palazzo dei Normanni (esterno) e atmosfera storica, evitando tappe troppo ravvicinate.",
+        segments: [
+          {
+            id: "d2s1",
+            n: 1,
+            from: HOTEL_JOLI,
+            to: { name: "Cattedrale di Palermo", query: "Cattedrale di Palermo" },
+            km: 2.1,
+            minutesBase: 40,
+            rest: "Pausa a metà: fermati in una piazza/edicola lungo Via Roma o Corso Vittorio.",
+            food: "Colazione: opzioni frutta + caffè con latte vegetale (specificare).",
+            turns: [
+              "Esci dall’hotel e raggiungi <strong>Via Roma</strong>.",
+              "Segui Via Roma verso il centro, fino a connetterti al <strong>Corso Vittorio Emanuele</strong> (asse storico).",
+              "Prosegui sul Corso in direzione ovest (verso la Cattedrale).",
+              "Arrivo: <strong>Cattedrale di Palermo</strong>."
+            ]
+          },
+          {
+            id: "d2s2",
+            n: 2,
+            from: { name: "Cattedrale di Palermo", query: "Cattedrale di Palermo" },
+            to: { name: "Palazzo dei Normanni (esterno) / Porta Nuova", query: "Palazzo dei Normanni Palermo" },
+            km: 0.9,
+            minutesBase: 18,
+            rest: "Area ampia vicino Porta Nuova per sedersi.",
+            food: "Pranzo: scegli piatti semplici (carne/pesce alla piastra) senza salse.",
+            turns: [
+              "Dalla Cattedrale, continua lungo <strong>Corso Vittorio Emanuele</strong> verso <strong>Porta Nuova</strong>.",
+              "Tieni la direzione dritta: la strada è lineare.",
+              "Arrivo: <strong>Porta Nuova</strong> e <strong>Palazzo dei Normanni</strong> (area)."
+            ]
+          },
+          {
+            id: "d2s3",
+            n: 3,
+            from: { name: "Palazzo dei Normanni", query: "Palazzo dei Normanni Palermo" },
+            to: { name: "Mercato di Ballarò (zona)", query: "Mercato di Ballarò Palermo" },
+            km: 1.6,
+            minutesBase: 30,
+            rest: "Mercato vivace: fermati ai margini, scegli un punto ombreggiato.",
+            food: "Ballarò: frutta fresca + piatti grigliati; attenzione a fritture/panature.",
+            turns: [
+              "Dall’area del Palazzo, scendi verso il centro seguendo le vie che riportano al tessuto storico (direzione Ballarò).",
+              "Mantieni un percorso semplice: preferisci strade più larghe dove possibile.",
+              "Arrivo: <strong>zona Mercato di Ballarò</strong>."
+            ]
+          },
+          {
+            id: "d2s4",
+            n: 4,
+            from: { name: "Mercato di Ballarò (zona)", query: "Mercato di Ballarò Palermo" },
+            to: { name: "Quattro Canti", query: "Quattro Canti Palermo" },
+            km: 1.0,
+            minutesBase: 20,
+            rest: "Sosta breve a Quattro Canti prima del rientro.",
+            food: "Gelato: chiedi gusti senza latte (sorbetti) e cono senza glutine (se disponibile).",
+            turns: [
+              "Esci dalla zona del mercato e punta verso l’asse centrale (Via Maqueda).",
+              "Percorri <strong>Via Maqueda</strong> fino a <strong>Quattro Canti</strong>.",
+              "Arrivo: <strong>Quattro Canti</strong>."
+            ]
+          },
+          {
+            id: "d2s5",
+            n: 5,
+            from: { name: "Quattro Canti", query: "Quattro Canti Palermo" },
+            to: HOTEL_JOLI,
+            km: 1.8,
+            minutesBase: 34,
+            rest: "Rientro: fai una pausa a metà su Via Roma se serve.",
+            food: "Cena: chiedi contaminazione (padelle, olio, taglieri).",
+            turns: [
+              "Da Quattro Canti, raggiungi <strong>Via Roma</strong>.",
+              "Percorri Via Roma in direzione <strong>Politeama</strong>.",
+              "Rientra verso <strong>Hotel Joli</strong>."
+            ]
+          }
+        ]
+      },
+      3: {
+        title: "Mare & relax (passeggiata panoramica)",
+        gist: "Giornata più leggera: passeggiata verso il fronte mare e rientro con soste comode.",
+        segments: [
+          {
+            id: "d3s1",
+            n: 1,
+            from: HOTEL_JOLI,
+            to: { name: "Foro Italico (passeggiata)", query: "Foro Italico Palermo" },
+            km: 2.4,
+            minutesBase: 45,
+            rest: "Lungo mare: panchine e spazi aperti (vento/sole).",
+            food: "Porta acqua e uno snack sicuro (senza glutine / senza lattosio).",
+            turns: [
+              "Esci dall’hotel e raggiungi <strong>Via Roma</strong>.",
+              "Scendi lungo <strong>Via Roma</strong> in direzione del mare (verso la zona portuale/centro basso).",
+              "Prosegui fino a collegarti alla zona del lungomare e dirigiti verso <strong>Foro Italico</strong>.",
+              "Arrivo: <strong>Foro Italico</strong> (passeggiata e verde)."
+            ]
+          },
+          {
+            id: "d3s2",
+            n: 2,
+            from: { name: "Foro Italico", query: "Foro Italico Palermo" },
+            to: { name: "Piazza Marina (Giardino Garibaldi)", query: "Giardino Garibaldi Palermo" },
+            km: 1.1,
+            minutesBase: 22,
+            rest: "Giardino Garibaldi: ombra e sedute (ottimo per riposare).",
+            food: "Pranzo: scegli ristoranti con opzioni chiare e disponibili a personalizzare.",
+            turns: [
+              "Dal Foro Italico, risali verso <strong>Piazza Marina</strong> seguendo le vie interne più lineari.",
+              "Arrivo: <strong>Giardino Garibaldi</strong> (Piazza Marina)."
+            ]
+          },
+          {
+            id: "d3s3",
+            n: 3,
+            from: { name: "Piazza Marina (Giardino Garibaldi)", query: "Giardino Garibaldi Palermo" },
+            to: { name: "Via Roma (zona La Rinascente / centro)", query: "Via Roma Palermo" },
+            km: 1.3,
+            minutesBase: 26,
+            rest: "Pausa caffè in zona centrale (bagni più facili da trovare).",
+            food: "Caffè: chiedi latte vegetale; dolci: preferisci frutta/gelati sorbetto.",
+            turns: [
+              "Da Piazza Marina, punta verso <strong>Via Roma</strong> (asse ampio e comodo).",
+              "Prosegui fino a rientrare sulla direttrice centrale.",
+              "Arrivo: <strong>Via Roma (zona centro)</strong>."
+            ]
+          },
+          {
+            id: "d3s4",
+            n: 4,
+            from: { name: "Via Roma (zona centro)", query: "Via Roma Palermo" },
+            to: HOTEL_JOLI,
+            km: 1.0,
+            minutesBase: 18,
+            rest: "Rientro facile e lineare.",
+            food: "Cena finale: comunica chiaramente intolleranze + preferenze (grigliato, verdure, insalate).",
+            turns: [
+              "Risalendo <strong>Via Roma</strong> verso <strong>Politeama</strong>, mantieni un passo regolare.",
+              "Rientra nelle vie verso <strong>Hotel Joli</strong>."
+            ]
+          }
+        ]
+      }
+    };
+
+    const paceMultipliers = {
+      gentile: 1.20,
+      standard: 1.00,
+      svelto: 0.88
+    };
+
+    const els = {
+      dayPanel: document.getElementById('dayPanel'),
+      tabs: Array.from(document.querySelectorAll('.tab')),
+      pace: document.getElementById('pace'),
+      breaks: document.getElementById('breaks'),
+      breaksValue: document.getElementById('breaksValue'),
+      statDay: document.getElementById('statDay'),
+      statKm: document.getElementById('statKm'),
+      statTime: document.getElementById('statTime'),
+      statDone: document.getElementById('statDone'),
+      summaryText: document.getElementById('summaryText'),
+      btnCopyDay: document.getElementById('btnCopyDay'),
+      btnReset: document.getElementById('btnReset'),
+      btnPrint: document.getElementById('btnPrint'),
+      btnStartNow: document.getElementById('btnStartNow'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText'),
+      toastClose: document.getElementById('toastClose')
+    };
+
+    const storageKey = (day)=> `palermo-joli-itinerary:day${day}:done`;
+
+    let state = {
+      day: 1,
+      pace: els.pace.value,
+      breakExtra: Number(els.breaks.value),
+      done: loadDone(1)
+    };
+
+    function loadDone(day){
+      try{
+        const raw = localStorage.getItem(storageKey(day));
+        if(!raw) return {};
+        return JSON.parse(raw) || {};
+      }catch(e){
+        return {};
+      }
+    }
+    function saveDone(day, obj){
+      try{
+        localStorage.setItem(storageKey(day), JSON.stringify(obj));
+      }catch(e){}
+    }
+
+    function fmtKm(n){
+      return `${n.toFixed(n < 10 ? 1 : 0).replace('.', ',')} km`;
+    }
+    function minutesToText(min){
+      const h = Math.floor(min/60);
+      const m = Math.round(min%60);
+      if(h<=0) return `${m} min`;
+      if(m===0) return `${h} h`;
+      return `${h} h ${m} min`;
+    }
+
+    function mapsLink(fromQ, toQ){
+      // Use universal Google Maps directions URL. Works on most devices.
+      const base = "https://www.google.com/maps/dir/?api=1";
+      const url = `${base}&origin=${encodeURIComponent(fromQ)}&destination=${encodeURIComponent(toQ)}&travelmode=walking`;
+      return url;
+    }
+
+    function segmentMinutes(seg){
+      const mult = paceMultipliers[state.pace] ?? 1;
+      // add small cushion for navigation + crowds: 8% of base
+      const cushion = Math.ceil(seg.minutesBase * 0.08);
+      return Math.ceil(seg.minutesBase * mult) + cushion;
+    }
+
+    function dayTotals(day){
+      const segs = DAYS[day].segments;
+      const km = segs.reduce((a,s)=>a+s.km,0);
+      const minutesWalk = segs.reduce((a,s)=>a+segmentMinutes(s),0);
+      // Add extra breaks distributed: user-controlled + small default for 60+ (10 min)
+      const minutes = minutesWalk + state.breakExtra + 10;
+      const doneCount = segs.reduce((a,s)=>a + (state.done[s.id] ? 1 : 0), 0);
+      return { km, minutes, doneCount, total: segs.length };
+    }
+
+    function renderDay(day){
+      const data = DAYS[day];
+      const segs = data.segments;
+
+      const html = `
+        <div class="route" aria-label="Lista tappe del giorno ${day}">
+          ${segs.map(seg => {
+            const min = segmentMinutes(seg);
+            const done = !!state.done[seg.id];
+            const fromQ = seg.from.query || seg.from.name;
+            const toQ = seg.to.query || seg.to.name;
+            const openUrl = mapsLink(fromQ, toQ);
+
+            return `
+            <article class="stop" data-seg="${seg.id}">
+              <div class="rail" aria-hidden="true">
+                <div class="node">${seg.n}</div>
+              </div>
+
+              <div>
+                <h3>
+                  ${seg.from.name.includes("Hotel Joli") ? "<span style='color:rgba(184,87,42,.95)'>Partenza</span>: " : ""}
+                  ${escapeHtml(seg.from.name)} → <span style="color: rgba(30,111,106,.95)">${escapeHtml(seg.to.name)}</span>
+                </h3>
+
+                <div class="meta" aria-label="Dettagli tappa">
+                  <span class="chip"><span class="k" aria-hidden="true"></span>${fmtKm(seg.km)} • ${minutesToText(min)}</span>
+                  <span class="chip care"><span class="k" aria-hidden="true"></span>Pausa: ${escapeHtml(seg.rest)}</span>
+                  <span class="chip food"><span class="k" aria-hidden="true"></span>${escapeHtml(seg.food)}</span>
+                </div>
+
+                <details class="turns">
+                  <summary>
+                    <span>Indicazioni a piedi (passo passo)</span>
+                    <span class="tag">${done ? "completata" : "da fare"}</span>
+                  </summary>
+                  <div class="turnlist">
+                    <ol>
+                      ${seg.turns.map(t => `<li>${t}</li>`).join("")}
+                    </ol>
+                  </div>
+                </details>
+
+                <div class="actions">
+                  <a class="mini-btn good" href="${openUrl}" target="_blank" rel="noopener" aria-label="Apri in Mappe: ${escapeHtml(seg.from.name)} verso ${escapeHtml(seg.to.name)}">
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M10 14l8-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 13v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </span>
+                    Apri in Mappe <span class="tag">a piedi</span>
+                  </a>
+
+                  <button class="mini-btn ${done ? "warn" : "good"} btnDone" type="button" data-seg="${seg.id}">
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M20 7L10 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    ${done ? "Annulla completamento" : "Completa"} <span class="tag">${done ? "undo" : "done"}</span>
+                  </button>
+
+                  <button class="mini-btn btnCopySeg" type="button" data-seg="${seg.id}" title="Copia il testo di questa tappa">
+                    <span class="icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M9 9h10v10H9V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M5 15H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </span>
+                    Copia tappa <span class="tag">testo</span>
+                  </button>
+                </div>
+              </div>
+            </article>`;
+          }).join("")}
+        </div>
+      `;
+
+      els.dayPanel.innerHTML = html;
+      updateSummary();
+      wireSegmentButtons();
+    }
+
+    function updateSummary(){
+      const day = state.day;
+      const data = DAYS[day];
+      const totals = dayTotals(day);
+
+      els.statDay.textContent = String(day);
+      els.statKm.textContent = fmtKm(totals.km);
+      els.statTime.textContent = minutesToText(totals.minutes);
+      els.statDone.textContent = `${totals.doneCount}/${totals.total}`;
+
+      els.summaryText.textContent = `${data.title}. ${data.gist} Ritmo: ${labelPace(state.pace)}. Pause extra: +${state.breakExtra} min.`;
+    }
+
+    function labelPace(p){
+      if(p==="gentile") return "Gentile";
+      if(p==="standard") return "Standard";
+      if(p==="svelto") return "Svelto";
+      return p;
+    }
+
+    function wireSegmentButtons(){
+      els.dayPanel.querySelectorAll('.btnDone').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const id = btn.getAttribute('data-seg');
+          state.done[id] = !state.done[id];
+          saveDone(state.day, state.done);
+          renderDay(state.day);
+          toast(state.done[id] ? "Tappa completata." : "Completamento annullato.");
+          // scroll back to the segment after rerender
+          requestAnimationFrame(()=>{
+            const node = els.dayPanel.querySelector(`[data-seg="${CSS.escape(id)}"]`);
+            if(node) node.scrollIntoView({ behavior:'smooth', block:'center' });
+          });
+        });
+      });
+
+      els.dayPanel.querySelectorAll('.btnCopySeg').forEach(btn=>{
+        btn.addEventListener('click', async ()=>{
+          const id = btn.getAttribute('data-seg');
+          const seg = DAYS[state.day].segments.find(s=>s.id===id);
+          if(!seg) return;
+
+          const txt = segmentText(seg);
+          const ok = await copyToClipboard(txt);
+          toast(ok ? "Testo della tappa copiato negli appunti." : "Impossibile copiare automaticamente. Seleziona e copia manualmente.");
+        });
+      });
+    }
+
+    function segmentText(seg){
+      const min = segmentMinutes(seg);
+      const fromQ = seg.from.query || seg.from.name;
+      const toQ = seg.to.query || seg.to.name;
+      const url = mapsLink(fromQ, toQ);
+
+      return [
+        `Tappa ${seg.n}: ${seg.from.name} → ${seg.to.name}`,
+        `Distanza stimata: ${seg.km.toFixed(1)} km | Tempo stimato: ${min} min (ritmo: ${labelPace(state.pace)})`,
+        `Pausa consigliata: ${seg.rest}`,
+        `Food note: ${seg.food}`,
+        `Indicazioni:`,
+        ...seg.turns.map((t,i)=>`${i+1}. ${t.replace(/<[^>]+>/g,'')}`),
+        `Apri in Mappe (a piedi): ${url}`
+      ].join("\n");
+    }
+
+    function dayText(day){
+      const data = DAYS[day];
+      const totals = dayTotals(day);
+      const lines = [];
+      lines.push(`PALERMO A PIEDI — Giorno ${day}`);
+      lines.push(`${data.title}`);
+      lines.push(`${data.gist}`);
+      lines.push(`Ritmo: ${labelPace(state.pace)} | Pause extra: +${state.breakExtra} min`);
+      lines.push(`Totale stimato: ${fmtKm(totals.km)} | Tempo: ${minutesToText(totals.minutes)} | Completate: ${totals.doneCount}/${totals.total}`);
+      lines.push("");
+      data.segments.forEach(seg=>{
+        lines.push(segmentText(seg));
+        lines.push("");
+      });
+      lines.push("Nota intolleranze: chiedi sempre senza glutine e senza lattosio + attenzione a contaminazione (padelle/olio/taglieri).");
+      return lines.join("\n");
+    }
+
+    async function copyToClipboard(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(e){
+        // fallback
+        try{
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.setAttribute('readonly','');
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        }catch(err){
+          return false;
+        }
+      }
+    }
+
+    function toast(msg){
+      els.toastText.innerHTML = `<strong>Info:</strong> ${escapeHtml(msg)}`;
+      els.toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=> els.toast.classList.remove('show'), 3200);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // Tabs
+    els.tabs.forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        const day = Number(tab.dataset.day);
+        if(!DAYS[day]) return;
+
+        state.day = day;
+        state.done = loadDone(day);
+
+        els.tabs.forEach(t=> t.setAttribute('aria-selected', String(t===tab)));
+        els.dayPanel.setAttribute('aria-labelledby', tab.id);
+
+        renderDay(day);
+        toast(`Selezionato Giorno ${day}.`);
+      });
+    });
+
+    // Controls
+    els.pace.addEventListener('change', ()=>{
+      state.pace = els.pace.value;
+      renderDay(state.day);
+      toast(`Ritmo impostato su: ${labelPace(state.pace)}.`);
+    });
+
+    function updateBreaksLabel(){
+      state.breakExtra = Number(els.breaks.value);
+      els.breaksValue.textContent = `+${state.breakExtra} min`;
+    }
+    els.breaks.addEventListener('input', ()=>{
+      updateBreaksLabel();
+      updateSummary();
+    });
+    els.breaks.addEventListener('change', ()=>{
+      updateBreaksLabel();
+      renderDay(state.day);
+      toast(`Pause extra: +${state.breakExtra} min.`);
+    });
+
+    // Buttons
+    els.btnCopyDay.addEventListener('click', async ()=>{
+      const txt = dayText(state.day);
+      const ok = await copyToClipboard(txt);
+      toast(ok ? "Riepilogo del giorno copiato negli appunti." : "Impossibile copiare automaticamente.");
+    });
+
+    els.btnReset.addEventListener('click', ()=>{
+      if(!confirm("Vuoi azzerare le tappe completate per questo giorno?")) return;
+      state.done = {};
+      saveDone(state.day, state.done);
+      renderDay(state.day);
+      toast("Tappe del giorno azzerate.");
+    });
+
+    els.btnPrint.addEventListener('click', ()=> window.print());
+
+    els.btnStartNow.addEventListener('click', ()=>{
+      const seg = DAYS[state.day].segments[0];
+      const url = mapsLink(seg.from.query || seg.from.name, seg.to.query || seg.to.name);
+      window.open(url, "_blank", "noopener");
+      toast("Aperto il primo tratto in Mappe.");
+    });
+
+    els.toastClose.addEventListener('click', ()=> els.toast.classList.remove('show'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('in');
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el, i)=>{
+      el.style.transitionDelay = `${Math.min(i*90, 240)}ms`;
+      io.observe(el);
+    });
+
+    // Init
+    updateBreaksLabel();
+    renderDay(state.day);
+  </script>
+</body>
+</html>
+Se vuoi, posso aiutarti a caricare questo file su GitHub Pages o fornirti istruzioni dettagliate per farlo da solo. Fammi sapere!
+
+
+
+
+
+Chiedi altro
+Puoi darmi di nuovo il codice?
+Cosa fa questo codice?
+Come posso usare questo codice?
+Dove posso trovare il codice sorgente?
+Le risposte dell’IA possono contenere errori.Ulteriori informazioni
